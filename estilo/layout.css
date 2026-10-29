@@ -1,0 +1,157 @@
+/* ***************************************/
+/*           LaVuelta2026                */
+/*          Estilos layout               */
+/* ***************************************/
+/*    DATOS ESTUDIANTE                   */
+/* --------------------------------------*/
+/*  Nombre y Apellidos: Olai Navarro Baizán                */
+/*  Correo electrónico (uniovi): UO300731@uniovi.es       */
+/*  Grupo de laboratorio: L4         */
+/* ***************************************/
+
+/* Especificidad 003 */
+main section:has(picture) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/*Especificidad  004*/
+main section:has(picture) h3 {
+    flex-basis: 100%;
+
+}
+
+
+/*Especificidad: 004*/
+main section:has(picture) picture {
+    order: 1;
+}
+
+/*Especificidad: 004 */
+main section:has(picture) ul {
+    order: 2;
+    list-style: none;
+}
+
+/*Especificidad: 012*/
+main section:has(video) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/*Especificidad: 004*/
+main section:has(> article + article) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1em;
+}
+
+/*Especificidad: 005*/
+main section:has(> article + article) h3 {
+    grid-column: 1 / -1;
+}
+
+
+/*Especificidad: 001*/
+body {
+    display: grid;
+    min-height: 100vh;
+    grid-template-areas:
+        "cabecera"
+        "migas"
+        "contenido"
+        "pie";
+    grid-template-rows: auto auto 1fr auto;
+    margin: 0;
+}
+
+
+/*Especificidad: 002*/
+body>header {
+    grid-area: cabecera;
+}
+
+/*Especificidad: 003*/
+body>header+nav {
+    grid-area: migas;
+}
+
+/*Especificidad: 002*/
+body>main {
+    grid-area: contenido;
+}
+
+/*Especificidad: 002*/
+body>footer {
+    grid-area: pie;
+}
+
+
+/*Especificidad: 001*/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/*Especificidad: 001*/
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+/* Tablets */
+@media (max-width: 1024px) {
+
+    /*Especificidad: 001*/
+    header {
+        flex-direction: column; 
+    }
+
+    /*Especificidad: 002*/
+    header nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    /*Especificidad: 004*/
+    main section:has(> article + article) {
+        grid-template-columns: repeat(2, 1fr);  /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+
+    /*Especificidad: 011*/
+    nav[aria-label="migas"] {
+        display: none;
+    }
+}
+
+/* Moviles */
+@media (max-width: 768px) {
+
+    /*Especificidad: 001*/
+    header {
+        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+    }
+
+    /*Especificidad: 002*/
+    header nav {
+        flex-direction: column;  /*ADVERTENCIA: redefinición de la propiedad con valor original row */
+        align-items: center;
+    }
+
+     /*Especificidad: 013*/
+    main section:has(> article + article) {
+        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */
+    }
+}

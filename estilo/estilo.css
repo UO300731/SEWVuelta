@@ -1,0 +1,122 @@
+/* ***************************************/
+/*             LaVuelta2026              */
+/*          Estilos generales            */
+/* ***************************************/
+/*    DATOS ESTUDIANTE                   */
+/* --------------------------------------*/
+/*  Nombre y Apellidos: Olai Navarro Baizan                 */
+/*  Correo electrónico (uniovi):  UO300731@uniovi.es  */
+/*  Grupo de laboratorio: L4    */
+/* ***************************************/
+
+
+
+/*
+GAMA CROMÁTICA DEL PROYECTO LaVuelta2026
+
+Color negro: #000000
+Color blanco: #FFFFFF
+
+Color principal: #8B0000 (rojo oscuro)
+Uso: fondo de la cabecera y del pie de página.
+
+- Contraste con el negro: 2.09:1 (No cumple AAA).
+- Contraste con el blanco: 10.01:1 (Cumple AAA).
+- Contraste con el color secundario: 1.13:1 (No cumple AAA).
+
+Color secundario: #4A4A4A (gris oscuro)
+Uso: elementos destacados y otros elementos del proyecto.
+
+- Contraste con el negro: 2.37:1 (No cumple AAA).
+- Contraste con el blanco: 8.86:1 (Cumple AAA).
+- Contraste con el color principal: 1.13:1 (No cumple AAA).
+
+Combinaciones que cumplen AAA para texto normal:
+- Negro sobre blanco: 21.00:1.
+- Blanco sobre negro: 21.00:1.
+- Blanco sobre color principal: 10.01:1.
+- Color principal sobre blanco: 10.01:1.
+- Blanco sobre color secundario: 8.86:1.
+- Color secundario sobre blanco: 8.86:1.
+
+El nivel AAA para texto normal exige una ratio mínima de 7:1.
+*/
+
+/* Especificidad: 010 */
+:root {
+    --color-principal: #8B0000;
+    --color-secundario: #4A4A4A;
+    --color-negro: #000000;
+    --color-blanco: #FFFFFF;
+}
+
+/* Especificidad: 001 */
+body {
+    font-family: Arial, Candara, sans-serif;
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+}
+
+/* Especificidad: 001,001 */
+header,footer {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 001 */
+h1 {
+    color: var(--color-blanco);
+    background-color: var(--color-principal);
+}
+
+/* Especificidad: 001,001,001,001,001 */
+h2, h3, h4, h5, h6 {
+    color: var(--color-principal);
+    background-color: var(--color-blanco);
+}
+
+/* Especificidad: 002,002 */
+header a, footer a {
+    color: var(--color-blanco); /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
+    text-decoration-line: none;
+}
+
+
+/*Especificidad: 013 */
+header nav a[aria-current="page"] {
+    font-weight: bold;
+    color: var(--color-principal);
+    background-color: var(--color-blanco);
+}
+
+
+/*Especificidad: 003*/
+header + nav[aria-label="migas"] ol {
+    font-size: 0.8em;
+    list-style: none;
+}
+
+/*Especificidad: 013*/
+header + nav[aria-label="migas"] ol > li {
+    display: inline;
+}
+
+/*Especificidad: 013*/
+header + nav[aria-label="migas"] ol > li:last-child {
+    font-weight: bold;
+}
+
+
+/*Especificidad: 001*/
+table {
+    border-collapse: collapse;
+}
+
+/*Especificidad: 001,001*/
+th, td {
+    border: 1px solid var(--color-secundario);
+    padding: 0.4em;
+}
+
+
+

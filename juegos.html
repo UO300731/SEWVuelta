@@ -1,0 +1,211 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026: Juegos</title>
+    <link rel="icon" type="image/png" href="multimedia/favicon.ico" />
+    <meta name="author" content="Olai Navarro Baizán" />
+    <meta name="description" content="Documento juegos del proyecto LaVuelta2026" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+</head>
+
+<body>
+    <!-- contenido de juegos.html  -->
+    <header>
+        <h1><a href="./index.html" title="Página principal de LaVuelta2026">LaVuelta2026</a></h1>
+        <nav>
+            <a href="./index.html" title="Documento index del proyecto">Inicio</a>
+            <a href="./ciclista.html" title="Documento ciclista del proyecto">Ciclista</a>
+            <a href="./equipo.html" title="Documento equipo del proyecto">Equipo</a>
+            <a href="./etapa.html" title="Documento etapa del proyecto">Etapa</a>
+            <a href="./meteorologia.html" title="Documento metereologia del proyecto">Metereologia</a>
+            <a href="./clasificaciones.html" title="Documento clasificaciones del proyecto">Clasificaciones</a>
+            <a href="./juegos.html" title="Documento juegos del proyecto" aria-current="page">Juegos</a>
+            <a href="./ayuda.html" title="Documento ayuda del proyecto">Ayuda</a>
+        </nav>
+    </header>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="./index.html">Inicio</a></li>
+            <li>>></li>
+            <li>Juegos</li>
+        </ol>
+    </nav>
+    <main>
+        <h2>Juegos</h2>
+        <h3>¿Conoces la etapa?</h3>
+        <p>Este juego se trata de un formulario en el que responderas a 10 preguntas sobre la etapa 12 de la
+            LaVuelta2026, cuando termines recibiras una
+            puntuacion en funcion de tus aciertos
+        </p>
+        <form>
+            <fieldset>
+                <legend>Etapa 12: Vera-Calar Alto</legend>
+                <p>
+                    <label for="numeroEtapa">
+                        1. ¿Cuál es el número de la etapa?
+                    </label>
+                    <input type="number" id="numeroEtapa" min="1" max="21" required />
+                </p>
+
+                <p>
+                    <label for="fechaEtapa">
+                        2. ¿En qué fecha se celebra la etapa?
+                    </label>
+                    <input type="date" id="fechaEtapa" required />
+                </p>
+
+                <p>
+                    <label for="salidaEtapa">
+                        3. ¿Cuál es el lugar de salida de la etapa?
+                    </label>
+                    <select id="salidaEtapa" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="Vera">Vera</option>
+                        <option value="Almería">Almería</option>
+                        <option value="Granada">Granada</option>
+                        <option value="Málaga">Málaga</option>
+                        <option value="Cádiz">Cádiz</option>
+                        <option value="Córdoba">Córdoba</option>
+                        <option value="Jaén">Jaén</option>
+                        <option value="Sevilla">Sevilla</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="llegadaEtapa">
+                        4. ¿Cuál es el lugar de llegada de la etapa?
+                    </label>
+                    <select id="llegadaEtapa" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="Calar Alto">Calar Alto</option>
+                        <option value="Almería">Almería</option>
+                        <option value="Granada">Granada</option>
+                        <option value="Málaga">Málaga</option>
+                        <option value="Cádiz">Cádiz</option>
+                        <option value="Córdoba">Córdoba</option>
+                        <option value="Jaén">Jaén</option>
+                        <option value="Sevilla">Sevilla</option>
+                    </select>
+                </p>
+
+                <p>5. ¿Cuál es el tipo de etapa?</p>
+
+                <p>
+                    <input type="radio" id="llana" name="tipoEtapa" value="llana" required />
+                    <label for="llana">Llana</label>
+                </p>
+
+                <p>
+                    <input type="radio" id="mediaMontana" name="tipoEtapa" value="mediaMontana" />
+                    <label for="mediaMontana">Media montaña</label>
+                </p>
+
+                <p>
+                    <input type="radio" id="montana" name="tipoEtapa" value="montana" />
+                    <label for="montana">Montaña</label>
+                </p>
+
+                <p>
+                    <input type="radio" id="contrarrelojIndividual" name="tipoEtapa" value="contrarrelojIndividual" />
+                    <label for="contrarrelojIndividual">
+                        Contrarreloj individual
+                    </label>
+                </p>
+
+                <p>
+                    <input type="radio" id="contrarrelojEquipos" name="tipoEtapa" value="contrarrelojEquipos" />
+                    <label for="contrarrelojEquipos">
+                        Contrarreloj por equipos
+                    </label>
+                </p>
+
+                <p>6. ¿Qué hitos aparecen en la etapa?</p>
+
+                <p>
+                    <input type="checkbox" id="puertoMontana" name="hitos" value="puertoMontana" />
+                    <label for="puertoMontana">Puerto de montaña</label>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="puertoEspecial" name="hitos" value="puertoEspecial" />
+                    <label for="puertoEspecial">
+                        Puerto de categoría especial
+                    </label>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="sprintIntermedio" name="hitos" value="sprintIntermedio" />
+                    <label for="sprintIntermedio">Sprint intermedio</label>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="sprintBonificado" name="hitos" value="sprintBonificado" />
+                    <label for="sprintBonificado">Sprint bonificado</label>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="sinHitos" name="hitos" value="sinHitos" />
+                    <label for="sinHitos">Sin hitos</label>
+                </p>
+
+                <p>
+                    <label for="dificultad">
+                        7. ¿Qué dificultad le darías a la etapa, de 1 a 10?
+                    </label>
+                    <input type="range" id="dificultad" min="1" max="10" value="5" />
+                </p>
+
+                <p>
+                    <label for="longitud">
+                        8. ¿Cuál es la longitud de la etapa en kilómetros?
+                    </label>
+                    <input type="number" id="longitud" min="0" max="300" step="0.1" required />
+                </p>
+
+                <p>
+                    <label for="desnivel">
+                        9. ¿Cuál es el desnivel acumulado de la etapa en metros?
+                    </label>
+                    <input type="number" id="desnivel" min="0" required />
+                </p>
+
+                <p>
+                    <label for="descripcion">
+                        Describe brevemente la etapa:
+                    </label>
+                    <textarea id="descripcion" rows="4" cols="50"></textarea>
+                </p>
+
+                <p>
+                    <label for="participante">
+                        10. ¿Cómo te llamas?
+                    </label>
+                    <input type="text" id="participante" required />
+                </p>
+
+                <p>
+                    <button type="submit">Enviar respuestas</button>
+                </p>
+            </fieldset>
+        </form>
+    </main>
+
+    <footer>
+        <p>Olai Navarro Baizan</p>
+        <p>
+            Contacto:
+            <a href="mailto:UO300731@uniovi.es">UO300731@uniovi.es</a>
+        </p>
+    </footer>
+</body>
+
+</html>

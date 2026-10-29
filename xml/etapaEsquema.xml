@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<etapa xmlns="http://www.uniovi.es"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.uniovi.es etapa.xsd">
+
+    <nombre>Vera-Calar Alto</nombre>
+
+    <numero>12</numero>
+
+    <kilometros unidad="km">166.6</kilometros>
+
+    <fecha>2026-09-03</fecha>
+
+    <tiempo>
+        <horas>4</horas>
+        <minutos>29</minutos>
+        <segundos>53</segundos>
+    </tiempo>
+
+    <velocidadMedia unidad="km/h">37.04</velocidadMedia>
+
+    <desnivel unidad="metros">4568</desnivel>
+
+    <lugarComienzo>Vera</lugarComienzo>
+
+    <lugarFin>Calar Alto</lugarFin>
+
+    <tipo>montaña</tipo>
+
+    <referencias>
+        <referencia>https://www.lavuelta.es/es/etapa-12</referencia>
+        <referencia>https://www.lavuelta.es/es/clasificaciones/etapa-12</referencia>
+        <referencia>
+            https://www.lavuelta.es/es/noticias/2026/etapa-12/omrzel-se-presenta-mas-se-consolida/62858</referencia>
+    </referencias>
+
+    <fotografias>
+        <foto>foto1_omrzel.jpg</foto>
+        <foto>foto2_calar_alto.jpeg</foto>
+        <foto>foto3_etapa12.jpg</foto>
+    </fotografias>
+
+    <videos>
+        <video>video2_etapa12.mp4</video>
+    </videos>
+
+    <sonidos>
+        <sonido>audioEtapa12.m4a</sonido>
+    </sonidos>
+
+    <salida>
+        <lugar>Vera - N-340a</lugar>
+        <longitud unidad="grados">-1.890908</longitud>
+        <latitud unidad="grados">37.257194</latitud>
+        <altitud unidad="metros">96</altitud>
+    </salida>
+
+    <meta>
+        <lugar>Calar Alto</lugar>
+        <longitud unidad="grados">-2.5487</longitud>
+        <latitud unidad="grados">37.2216</latitud>
+        <altitud unidad="metros">2153</altitud>
+    </meta>
+
+    <hitos>
+
+        <hito>
+            <tipo>3ª categoría</tipo>
+            <longitud unidad="grados">-2.0000</longitud>
+            <latitud unidad="grados">37.2700</latitud>
+            <altitud unidad="metros">471</altitud>
+            <distancia unidad="km">16.0</distancia>
+        </hito>
+
+        <hito>
+            <tipo>3ª categoría</tipo>
+            <longitud unidad="grados">-2.2010</longitud>
+            <latitud unidad="grados">37.2730</latitud>
+            <altitud unidad="metros">668</altitud>
+            <distancia unidad="km">57.5</distancia>
+        </hito>
+
+        <hito>
+            <tipo>2ª categoría</tipo>
+            <longitud unidad="grados">-2.28482</longitud>
+            <latitud unidad="grados">37.21052</latitud>
+            <altitud unidad="metros">1239</altitud>
+            <distancia unidad="km">86.4</distancia>
+        </hito>
+
+        <hito>
+            <tipo>sprint intermedio</tipo>
+            <longitud unidad="grados">-2.4050</longitud>
+            <latitud unidad="grados">37.1970</latitud>
+            <altitud unidad="metros">1080</altitud>
+            <distancia unidad="km">123.7</distancia>
+        </hito>
+
+        <hito>
+            <tipo>1ª categoría</tipo>
+            <longitud unidad="grados">-2.41125</longitud>
+            <latitud unidad="grados">37.22572</latitud>
+            <altitud unidad="metros">1789</altitud>
+            <distancia unidad="km">135.4</distancia>
+        </hito>
+
+        <hito>
+            <tipo>1ª categoría</tipo>
+            <longitud unidad="grados">-2.54611</longitud>
+            <latitud unidad="grados">37.22361</latitud>
+            <altitud unidad="metros">2153</altitud>
+            <distancia unidad="km">166.6</distancia>
+        </hito>
+
+    </hitos>
+
+    <puntosAnonimos>
+
+        <punto>
+            <nombre>El Cabecico</nombre>
+            <longitud unidad="grados">-1.916128</longitud>
+            <latitud unidad="grados">37.260424</latitud>
+            <altitud unidad="metros">134</altitud>
+            <distancia unidad="km">2.2</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Zurgena</nombre>
+            <longitud unidad="grados">-2.039850</longitud>
+            <latitud unidad="grados">37.342180</latitud>
+            <altitud unidad="metros">241</altitud>
+            <distancia unidad="km">24.3</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Los Mechones</nombre>
+            <longitud unidad="grados">-2.057000</longitud>
+            <latitud unidad="grados">37.348000</latitud>
+            <altitud unidad="metros">250</altitud>
+            <distancia unidad="km">26.8</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Arboleas</nombre>
+            <longitud unidad="grados">-2.075000</longitud>
+            <latitud unidad="grados">37.350000</latitud>
+            <altitud unidad="metros">281</altitud>
+            <distancia unidad="km">28.0</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Albox</nombre>
+            <longitud unidad="grados">-2.148000</longitud>
+            <latitud unidad="grados">37.389000</latitud>
+            <altitud unidad="metros">424</altitud>
+            <distancia unidad="km">34.4</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Almanzora</nombre>
+            <longitud unidad="grados">-2.135650</longitud>
+            <latitud unidad="grados">37.348840</latitud>
+            <altitud unidad="metros">343</altitud>
+            <distancia unidad="km">40.3</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Albanchez</nombre>
+            <longitud unidad="grados">-2.181359</longitud>
+            <latitud unidad="grados">37.286862</latitud>
+            <altitud unidad="metros">469</altitud>
+            <distancia unidad="km">53.0</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Cóbdar</nombre>
+            <longitud unidad="grados">-2.210000</longitud>
+            <latitud unidad="grados">37.262000</latitud>
+            <altitud unidad="metros">606</altitud>
+            <distancia unidad="km">58.8</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Chercos</nombre>
+            <longitud unidad="grados">-2.258200</longitud>
+            <latitud unidad="grados">37.266800</latitud>
+            <altitud unidad="metros">922</altitud>
+            <distancia unidad="km">66.8</distancia>
+        </punto>
+
+        <punto>
+            <longitud unidad="grados">-2.300000</longitud>
+            <latitud unidad="grados">37.210000</latitud>
+            <altitud unidad="metros">1100</altitud>
+            <distancia unidad="km">107.2</distancia>
+        </punto>
+
+        <punto>
+            <longitud unidad="grados">-2.395000</longitud>
+            <latitud unidad="grados">37.190000</latitud>
+            <altitud unidad="metros">900</altitud>
+            <distancia unidad="km">122.3</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Velefique</nombre>
+            <longitud unidad="grados">-2.402900</longitud>
+            <latitud unidad="grados">37.193900</latitud>
+            <altitud unidad="metros">1073</altitud>
+            <distancia unidad="km">123.2</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Bacares</nombre>
+            <longitud unidad="grados">-2.453380</longitud>
+            <latitud unidad="grados">37.260790</latitud>
+            <altitud unidad="metros">1197</altitud>
+            <distancia unidad="km">148.8</distancia>
+        </punto>
+
+        <punto>
+            <longitud unidad="grados">-2.460000</longitud>
+            <latitud unidad="grados">37.245000</latitud>
+            <altitud unidad="metros">1250</altitud>
+            <distancia unidad="km">149.7</distancia>
+        </punto>
+
+        <punto>
+            <nombre>Cruce dirección Velefique, Bacares</nombre>
+            <longitud unidad="grados">-2.384713</longitud>
+            <latitud unidad="grados">37.071214</latitud>
+            <altitud unidad="metros">1100</altitud>
+            <distancia unidad="km">107.2</distancia>
+        </punto>
+
+        <punto>
+            <longitud unidad="grados">-2.470000</longitud>
+            <latitud unidad="grados">37.230000</latitud>
+            <altitud unidad="metros">1300</altitud>
+            <distancia unidad="km">150.5</distancia>
+        </punto>
+
+        <punto>
+            <longitud unidad="grados">-2.500000</longitud>
+            <latitud unidad="grados">37.220000</latitud>
+            <altitud unidad="metros">1600</altitud>
+            <distancia unidad="km">154.9</distancia>
+        </punto>
+
+        <punto>
+            <longitud unidad="grados">-2.535000</longitud>
+            <latitud unidad="grados">37.205000</latitud>
+            <altitud unidad="metros">1950</altitud>
+            <distancia unidad="km">163.4</distancia>
+        </punto>
+
+    </puntosAnonimos>
+
+    <primerosClasificados>
+
+        <primero>
+            <nombre>Jakob Omrzel</nombre>
+        </primero>
+
+        <segundo>
+            <nombre>Urko Berrade Fernández</nombre>
+            <diferenciaTiempo unidad="segundos">116</diferenciaTiempo>
+        </segundo>
+
+        <tercero>
+            <nombre>Santiago Buitrago</nombre>
+            <diferenciaTiempo unidad="segundos">133</diferenciaTiempo>
+        </tercero>
+
+    </primerosClasificados>
+
+    <clasificacionGeneral>
+
+        <primero>
+            <nombre>Enric Mas</nombre>
+        </primero>
+
+        <segundo>
+            <nombre>Primož Roglič</nombre>
+            <diferenciaTiempo unidad="segundos">105</diferenciaTiempo>
+        </segundo>
+
+        <tercero>
+            <nombre>Felix Gall</nombre>
+            <diferenciaTiempo unidad="segundos">126</diferenciaTiempo>
+        </tercero>
+
+    </clasificacionGeneral>
+
+    <equipos>
+
+        <primero>
+            <nombre>Decathlon CMA CGM Team</nombre>
+        </primero>
+
+        <segundo>
+            <nombre>Bahrain Victorious</nombre>
+            <diferenciaTiempo unidad="segundos">201</diferenciaTiempo>
+        </segundo>
+
+        <tercero>
+            <nombre>XDS Astana Team</nombre>
+            <diferenciaTiempo unidad="segundos">1254</diferenciaTiempo>
+        </tercero>
+
+    </equipos>
+
+</etapa>

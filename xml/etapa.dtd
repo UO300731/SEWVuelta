@@ -1,0 +1,60 @@
+<!ELEMENT etapa (nombre,numero,kilometros,fecha,tiempo,velocidadMedia,desnivel,lugarComienzo,lugarFin,tipo,referencias,fotografias,videos,sonidos,salida,meta,
+hitos,puntosAnonimos,primerosClasificados,clasificacionGeneral,equipos)>
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT numero (#PCDATA)>
+<!ELEMENT kilometros (#PCDATA)>
+<!ELEMENT fecha (#PCDATA)>
+<!ELEMENT velocidadMedia (#PCDATA)>
+<!ELEMENT desnivel (#PCDATA)>
+<!ELEMENT lugarComienzo (#PCDATA)>
+<!ELEMENT lugarFin (#PCDATA)>
+
+<!ELEMENT tipo (#PCDATA)>
+
+<!ELEMENT referencias (referencia+)>
+<!ELEMENT referencia (#PCDATA)>
+
+<!ELEMENT fotografias (foto+)>
+<!ELEMENT foto (#PCDATA)>
+
+<!ELEMENT videos (video+)>
+<!ELEMENT video (#PCDATA)>
+
+<!ELEMENT sonidos (sonido+)>
+<!ELEMENT sonido (#PCDATA)>
+
+<!ELEMENT salida (lugar,longitud,latitud,altitud)>
+
+<!ELEMENT meta (lugar,longitud,latitud,altitud)>
+
+<!ELEMENT hitos (hito+)>
+<!ELEMENT hito (tipo,longitud,latitud,altitud,distancia)>
+
+<!ELEMENT puntosAnonimos (punto+)>
+<!ELEMENT punto (nombre,longitud,latitud,altitud,distancia)>
+
+<!ELEMENT primerosClasificados (primero,segundo,tercero)>
+<!ELEMENT primero (nombre)>
+<!ELEMENT segundo (nombre,diferenciaTiempo)>
+<!ELEMENT tercero (nombre,diferenciaTiempo)>
+<!ELEMENT equipos (primero,segundo,tercero)>
+<!ELEMENT clasificacionGeneral (primero,segundo,tercero)>
+<!ELEMENT diferenciaTiempo (#PCDATA)>
+<!ELEMENT tiempo (horas,minutos,segundos)>
+<!ELEMENT horas (#PCDATA)>
+<!ELEMENT minutos (#PCDATA)>
+<!ELEMENT segundos (#PCDATA)>
+<!ELEMENT lugar (#PCDATA)>
+<!ELEMENT longitud (#PCDATA)>
+<!ELEMENT latitud (#PCDATA)>
+<!ELEMENT altitud (#PCDATA)>
+<!ELEMENT distancia (#PCDATA)>
+
+<!ATTLIST kilometros unidad CDATA #REQUIRED>
+<!ATTLIST velocidadMedia unidad CDATA #REQUIRED>
+<!ATTLIST desnivel unidad CDATA #REQUIRED>
+<!ATTLIST longitud unidad CDATA #REQUIRED>
+<!ATTLIST latitud unidad CDATA #REQUIRED>
+<!ATTLIST altitud unidad CDATA #REQUIRED>
+<!ATTLIST distancia unidad CDATA #REQUIRED>
+<!ATTLIST diferenciaTiempo unidad CDATA #REQUIRED>
