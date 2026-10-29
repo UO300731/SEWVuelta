@@ -106,6 +106,16 @@ footer {
     justify-content: center;
 }
 
+/*Especificidad: 001*/
+video {
+    max-width: 100%;
+}
+
+
+/* Especificidad: 001 */
+img {
+    max-width: 100%;
+}
 
 
 /* Tablets */
