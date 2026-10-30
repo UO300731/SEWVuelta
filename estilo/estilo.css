@@ -90,22 +90,36 @@ header nav a[aria-current="page"] {
 }
 
 
-/*Especificidad: 003*/
+/*Especificidad: 013*/
 header + nav[aria-label="migas"] ol {
     font-size: 0.8em;
     list-style: none;
 }
 
-/*Especificidad: 013*/
+/*Especificidad: 014*/
 header + nav[aria-label="migas"] ol > li {
     display: inline;
 }
-
-/*Especificidad: 013*/
+/*Especificidad: 024*/
 header + nav[aria-label="migas"] ol > li:last-child {
     font-weight: bold;
 }
 
+/*Especificidad: 015*/
+main section:has(picture) ul li:first-child {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/*Especificidad: 015*/
+main section:has(picture) ul li:nth-child(3) {
+    font-size: 1.5em;
+}
+
+/*Especificidad: 015*/
+main section:has(picture) ul li:nth-child(4) {
+    font-weight: bold;
+}
 
 /*Especificidad: 001*/
 table {

@@ -9,14 +9,14 @@
 /*  Grupo de laboratorio: L4         */
 /* ***************************************/
 
-/* Especificidad 003 */
+/* Especificidad: 003 */
 main section:has(picture) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
 }
 
-/*Especificidad  004*/
+/*Especificidad:  004*/
 main section:has(picture) h3 {
     flex-basis: 100%;
 
@@ -34,7 +34,7 @@ main section:has(picture) ul {
     list-style: none;
 }
 
-/*Especificidad: 012*/
+/*Especificidad: 003*/
 main section:has(video) {
     display: flex;
     flex-direction: column;
@@ -156,7 +156,6 @@ img {
 
     /*Especificidad: 002*/
     header nav {
-        flex-direction: column;  /*ADVERTENCIA: redefinición de la propiedad con valor original row */
         align-items: center;
         gap: 0.5em;
     }
@@ -165,7 +164,7 @@ img {
         padding: 0.5em;
     }
 
-     /*Especificidad: 013*/
+     /*Especificidad: 004*/
     main section:has(> article + article) {
         grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */
     }
