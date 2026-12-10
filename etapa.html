@@ -1,6 +1,7 @@
 <!DOCTYPE HTML>
 
 <html lang="es">
+
 <head>
     <!-- Datos que describen el documento -->
     <meta charset="UTF-8" />
@@ -8,29 +9,56 @@
     <link rel="icon" type="image/png" href="multimedia/favicon.ico" />
     <meta name="author" content="Olai Navarro Baizán" />
     <meta name="description" content="Documento etapa del proyecto LaVuelta2026" />
-    
-    <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!--Enlace a las hojas de estilo-->
     <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
     <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <script src="https://code.jquery.com/jquery-3.8.0.min.js"
+        integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4=" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+    <script src="js/etapa.js" defer></script>
 </head>
 
 <body>
-   <!-- contenido de etapa.html  -->
+    <!-- contenido de etapa.html  -->
     <header>
         <h1><a href="./index.html" title="Página principal de LaVuelta2026">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
         <nav>
             <a href="./index.html" title="Documento index del proyecto">Inicio</a>
             <a href="./ciclista.html" title="Documento ciclista del proyecto">Ciclista</a>
             <a href="./equipo.html" title="Documento equipo del proyecto">Equipo</a>
             <a href="./etapa.html" title="Documento etapa del proyecto" aria-current="page">Etapa</a>
             <a href="./meteorologia.html" title="Documento metereologia del proyecto">Metereologia</a>
-            <a href="./clasificaciones.html" title="Documento clasificaciones del proyecto">Clasificaciones</a>
+            <a href="./clasificaciones.php" title="Documento clasificaciones del proyecto">Clasificaciones</a>
             <a href="./juegos.html" title="Documento juegos del proyecto">Juegos</a>
-            <a href="./ayuda.html" title="Documento ayuda del proyecto">Ayuda</a>   
+            <a href="./ayuda.html" title="Documento ayuda del proyecto">Ayuda</a>
         </nav>
     </header>
+
+     <!--Herramientas-->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda">
+                <img alt="icono lupa" src="multimedia/buscador.png" />
+            </label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…">
+        </search>
+        <a href="php/admin.php" title="Acceso al apartado administrador">
+            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" />
+            Admin
+        </a>
+    </div>
+
     <nav aria-label="migas">
         <ol>
             <li><a href="./index.html">Inicio</a></li>
@@ -40,8 +68,10 @@
     </nav>
     <main>
         <h2>Etapa</h2>
+        <label for="archivoXML">Selecciona el archivo xml de la etapa</label>
+        <input type="file" accept=".XML" id="archivoXML" />
     </main>
-    
+
     <footer>
         <p>Olai Navarro Baizan</p>
         <address>
@@ -50,4 +80,5 @@
         </address>
     </footer>
 </body>
+
 </html>

@@ -36,17 +36,17 @@
     </referencias>
 
     <fotografias>
-        <foto>foto1_omrzel.jpg</foto>
-        <foto>foto2_calar_alto.jpeg</foto>
-        <foto>foto3_etapa12.jpg</foto>
+        <foto>multimedia/foto1_omrzel.png</foto>
+        <foto>multimedia/Foto2_calar_alto.jpg</foto>
+        <foto>multimedia/foto3_etapa12.png</foto>
     </fotografias>
 
     <videos>
-        <video>video2_etapa12.mp4</video>
+        <video>multimedia/video2_etapa12_640x480.mp4</video>
     </videos>
 
     <sonidos>
-        <sonido>audioEtapa12.m4a</sonido>
+        <sonido>multimedia/audioEtapa12.m4a</sonido>
     </sonidos>
 
     <salida>
