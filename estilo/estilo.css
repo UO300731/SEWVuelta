@@ -39,6 +39,13 @@ Combinaciones que cumplen AAA para texto normal:
 - Blanco sobre color secundario: 8.86:1.
 - Color secundario sobre blanco: 8.86:1.
 
+Resaltado del buscador (elemento mark, estilo por defecto del navegador):
+- Negro sobre amarillo (#FFFF00): 19.56:1. Cumple AAA.
+- Es válido sobre cualquier fondo de la página (blanco, color principal o
+  color secundario), porque mark define su propio fondo y color de texto.
+- Otras combinaciones comprobadas: color principal sobre amarillo 9.32:1 y
+  color secundario sobre amarillo 8.25:1.
+
 El nivel AAA para texto normal exige una ratio mínima de 7:1.
 */
 
@@ -146,7 +153,7 @@ table {
 /*Especificidad: 001,001*/
 th,
 td {
-    border: 1px solid var(--color-secundario);
+    border: 0.1em solid var(--color-secundario);
     padding: 0.4em;
 }
 
@@ -164,6 +171,7 @@ input[type="search"] {
 
 }
 
+/*Especificidad: 001*/
 search{
     border: 0.1em solid var(--color-negro);
 }

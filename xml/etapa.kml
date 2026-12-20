@@ -1,349 +1,356 @@
 <?xml version='1.0' encoding='utf-8'?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
+    <name>Etapa Vera-Calar Alto</name>
     <Placemark>
       <name>El Cabecico</name>
       <description>Distancia: 2.2 km</description>
-      <Point>
-        <coordinates>-1.916128,37.260424,134</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-1.916128,37.260424,134</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Zurgena</name>
       <description>Distancia: 24.3 km</description>
-      <Point>
-        <coordinates>-2.039850,37.342180,241</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.039850,37.342180,241</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Los Mechones</name>
       <description>Distancia: 26.8 km</description>
-      <Point>
-        <coordinates>-2.057000,37.348000,250</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.057000,37.348000,250</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Arboleas</name>
       <description>Distancia: 28.0 km</description>
-      <Point>
-        <coordinates>-2.075000,37.350000,281</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.075000,37.350000,281</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Albox</name>
       <description>Distancia: 34.4 km</description>
-      <Point>
-        <coordinates>-2.148000,37.389000,424</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.148000,37.389000,424</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Almanzora</name>
       <description>Distancia: 40.3 km</description>
-      <Point>
-        <coordinates>-2.135650,37.348840,343</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.135650,37.348840,343</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Albanchez</name>
       <description>Distancia: 53.0 km</description>
-      <Point>
-        <coordinates>-2.181359,37.286862,469</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.181359,37.286862,469</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Cóbdar</name>
       <description>Distancia: 58.8 km</description>
-      <Point>
-        <coordinates>-2.210000,37.262000,606</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.210000,37.262000,606</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Chercos</name>
       <description>Distancia: 66.8 km</description>
-      <Point>
-        <coordinates>-2.258200,37.266800,922</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.258200,37.266800,922</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name />
       <description>Distancia: 107.2 km</description>
-      <Point>
-        <coordinates>-2.300000,37.210000,1100</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.300000,37.210000,1100</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name />
       <description>Distancia: 122.3 km</description>
-      <Point>
-        <coordinates>-2.395000,37.190000,900</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.395000,37.190000,900</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Velefique</name>
       <description>Distancia: 123.2 km</description>
-      <Point>
-        <coordinates>-2.402900,37.193900,1073</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.402900,37.193900,1073</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Bacares</name>
       <description>Distancia: 148.8 km</description>
-      <Point>
-        <coordinates>-2.453380,37.260790,1197</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.453380,37.260790,1197</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name />
       <description>Distancia: 149.7 km</description>
-      <Point>
-        <coordinates>-2.460000,37.245000,1250</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.460000,37.245000,1250</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Cruce dirección Velefique, Bacares</name>
       <description>Distancia: 107.2 km</description>
-      <Point>
-        <coordinates>-2.384713,37.071214,1100</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.384713,37.071214,1100</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name />
       <description>Distancia: 150.5 km</description>
-      <Point>
-        <coordinates>-2.470000,37.230000,1300</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.470000,37.230000,1300</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name />
       <description>Distancia: 154.9 km</description>
-      <Point>
-        <coordinates>-2.500000,37.220000,1600</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.500000,37.220000,1600</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name />
       <description>Distancia: 163.4 km</description>
-      <Point>
-        <coordinates>-2.535000,37.205000,1950</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff00ffff</color>
+          <color>ff00ffff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.535000,37.205000,1950</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Salida</name>
       <description>Vera - N-340a</description>
-      <Point>
-        <coordinates>-1.890908,37.257194,96</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff0000ff</color>
+          <color>ff0000ff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-1.890908,37.257194,96</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>3ª categoría</name>
       <description>Distancia: 16.0 km</description>
-      <Point>
-        <coordinates>-2.0000,37.2700,471</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#FF00FF00</color>
+          <color>ff00ff00</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.0000,37.2700,471</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>3ª categoría</name>
       <description>Distancia: 57.5 km</description>
-      <Point>
-        <coordinates>-2.2010,37.2730,668</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#FF00FF00</color>
+          <color>ff00ff00</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.2010,37.2730,668</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>2ª categoría</name>
       <description>Distancia: 86.4 km</description>
-      <Point>
-        <coordinates>-2.28482,37.21052,1239</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#FF00FF00</color>
+          <color>ff00ff00</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.28482,37.21052,1239</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>sprint intermedio</name>
       <description>Distancia: 123.7 km</description>
-      <Point>
-        <coordinates>-2.4050,37.1970,1080</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#FFFF0000</color>
+          <color>ffff0000</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.4050,37.1970,1080</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>1ª categoría</name>
       <description>Distancia: 135.4 km</description>
-      <Point>
-        <coordinates>-2.41125,37.22572,1789</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#FF00FF00</color>
+          <color>ff00ff00</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.41125,37.22572,1789</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>1ª categoría</name>
       <description>Distancia: 166.6 km</description>
-      <Point>
-        <coordinates>-2.54611,37.22361,2153</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#FF00FF00</color>
+          <color>ff00ff00</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.54611,37.22361,2153</coordinates>
+      </Point>
     </Placemark>
     <Placemark>
       <name>Meta</name>
       <description>Calar Alto</description>
-      <Point>
-        <coordinates>-2.5487,37.2216,2153</coordinates>
-        <altitudeMode>absolute</altitudeMode>
-      </Point>
       <Style>
         <IconStyle>
-          <color>#ff0000ff</color>
+          <color>ff0000ff</color>
         </IconStyle>
       </Style>
+      <Point>
+        <altitudeMode>absolute</altitudeMode>
+        <coordinates>-2.5487,37.2216,2153</coordinates>
+      </Point>
     </Placemark>
-    <name>Etapa Vera-Calar Alto</name>
     <Placemark>
+      <Style>
+        <LineStyle>
+          <color>ff0000ff</color>
+          <width>5</width>
+        </LineStyle>
+      </Style>
       <LineString>
         <extrude>1</extrude>
-        <tessellation>1</tessellation>
+        <tessellate>1</tessellate>
+        <altitudeMode>clampToGround</altitudeMode>
         <coordinates>-1.890908,37.257194,96
 -1.916128,37.260424,134
 -2.0000,37.2700,471
@@ -371,14 +378,7 @@
 -2.54611,37.22361,2153
 -2.5487,37.2216,2153
 </coordinates>
-        <altitudeMode>clampToGround</altitudeMode>
       </LineString>
-      <Style>
-        <LineStyle>
-          <color>#ff0000ff</color>
-          <width>5</width>
-        </LineStyle>
-      </Style>
     </Placemark>
   </Document>
 </kml>

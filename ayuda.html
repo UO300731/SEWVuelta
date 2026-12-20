@@ -30,7 +30,7 @@
             <a href="./ciclista.html" title="Documento ciclista del proyecto">Ciclista</a>
             <a href="./equipo.html" title="Documento equipo del proyecto">Equipo</a>
             <a href="./etapa.html" title="Documento etapa del proyecto">Etapa</a>
-            <a href="./meteorologia.html" title="Documento metereologia del proyecto">Metereologia</a>
+            <a href="./meteorologia.html" title="Documento meteorologia del proyecto">Meteorologia</a>
             <a href="./clasificaciones.php" title="Documento clasificaciones del proyecto">Clasificaciones</a>
             <a href="./juegos.html" title="Documento juegos del proyecto">Juegos</a>
             <a href="./ayuda.html" title="Documento ayuda del proyecto" aria-current="page">Ayuda</a>
@@ -43,7 +43,7 @@
             <label for="busqueda">
                 <img alt="icono lupa" src="multimedia/buscador.png" />
             </label>
-            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…">
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
         </search>
         <a href="php/admin.php" title="Acceso al apartado administrador">
             <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" />
@@ -62,58 +62,82 @@
         <h2>Ayuda</h2>
         <section>
             <h3>Inicio</h3>
-            <p>En el apartado de Inicio de la aplicacion podras visualizar una carrusel de imagenes sobre La Vuelta 2026
-                que va cambiando cada tres segundos.
-                Debajo del carrusel apareceran una seria de noticias interesantes de la La Vuelta ciclista 2026.
+            <p>En la página de Inicio se muestra un carrusel con fotografías de La Vuelta a España obtenidas de
+                Flickr, que cambian automáticamente cada tres segundos. Debajo del carrusel aparecen noticias
+                recientes sobre La Vuelta 2026 y el equipo GROUPAMA-FDJ UNITED.
             </p>
         </section>
         <section>
             <h3>Ciclista</h3>
-            <p>En este apartado de la página podrás encontrar información acerca de Guillaume Martin corredor de
-                GROUPAMA-FDJ UNITED.
-                Puedes visualizar un video de la presentacion del equipo en la Vuelta a España 2026 ademas de escuchar
-                audios sobre el equipo
-                y mas datos de la temporada pasada de Guillaume.
-
+            <p>En este apartado puedes consultar la información del ciclista Guillaume Martin Guyonnet, del equipo
+                GROUPAMA-FDJ UNITED. Incluye varias fotografías, un vídeo de presentación del equipo en La Vuelta 2026,
+                audios y una tabla con los datos de su temporada anterior.
             </p>
         </section>
         <section>
             <h3>Equipo</h3>
-            <p>Aquí podras encontrar información del equipo GROUPAMA-FDJ UNITED, con algunos datos sobre su origen ,
-                directo </p>
-        </section>
-        <section>
-            <h3>Etapa</h3>
-            <p>Aquí podrás encontrar mas informacion acerca de la etapa 12 de La vuelta 2026 con datos especidicos sobre
-                su duracion y punto de salida,
-                ademas de una clasificacion de los ganadores de la etapa, la clasificación general de la Vuelta tras
-                esta etapa y una clasificacion
-                de los equipos tras superar esta etapa. También podrás ver contenido multimedia como fotos, vídeos y
-                audios sobre esta etapa, ademas
-                de una imagen la altimetria y un mapa dinamico con la traza del recorrido de la etapa.
+            <p>Aquí aparece la información del equipo GROUPAMA-FDJ UNITED: su código UCI, el país al que representa,
+                su categoría, el director del equipo y un enlace a su ficha en la web oficial de La Vuelta. Debajo se
+                muestra la alineación de corredores de la carrera, ordenada por dorsal, con su nombre, su dorsal, su
+                fecha de nacimiento y su nacionalidad.
             </p>
         </section>
         <section>
-            <h3>Metereologia</h3>
-            <p>En el apartado de meteorología de la pagina podras encontrar mas informacion sobre el luegar de salida
-                de la etapa 12 de la Vuelta a España junto con su pronostico metereologico.
+            <h3>Etapa</h3>
+            <p>En este apartado se muestra la información de la etapa 12 de La Vuelta 2026, de Vera a Calar Alto.
+                Para verla hay que seleccionar con el botón de la página el archivo XML de la etapa
+                (<code>etapaEsquema.xml</code>). Una vez cargado, se muestran los datos generales de la etapa y sus
+                referencias, las clasificaciones de la etapa, la general y la de equipos, fotografías, vídeo y audio de
+                la etapa, el gráfico de altimetría y un mapa dinámico con el recorrido.
+            </p>
+        </section>
+        <section>
+            <h3>Meteorología</h3>
+            <p>En este apartado se muestra la información de Vera, la localidad de salida de la etapa 12: su
+                población y sus coordenadas. Debajo aparece el tiempo meteorológico actual de la localidad, con
+                temperatura, sensación térmica, humedad, presión, viento y las horas de salida y puesta del sol.
             </p>
         </section>
         <section>
             <h3>Clasificaciones</h3>
-            <p>En el apartado Clasificaciones se podrán consultar los resultados de la Vuelta Ciclista a España,
-                incluyendo la clasificación individual de la última etapa cargada, la clasificación general individual,
-                que tiene en cuenta los tiempos acumulados, las bonificaciones, las penalizaciones y los abandonos, y la
+            <p>En el apartado Clasificaciones se pueden consultar los resultados de La Vuelta Ciclista a España:
+                la clasificación individual de la última etapa cargada, la clasificación general individual, que
+                tiene en cuenta los tiempos acumulados, las bonificaciones, las penalizaciones y los abandonos, y la
                 clasificación general por equipos, calculada a partir de los tiempos de sus tres mejores corredores en
-                cada etapa. Los resultados se actualizarán al cargar las clasificaciones mediante el scraper. </p>
+                cada etapa. Los resultados se actualizan al cargar las clasificaciones desde la zona de
+                administración.
+            </p>
         </section>
         <section>
             <h3>Juegos</h3>
-            <p>En este aprtado encontraras un formulario para ver cuanta informacion sabes acerca de la Vuelta2026 </p>
+            <p>Este apartado contiene un formulario con preguntas sobre la etapa 12. Al enviar las respuestas, se
+                muestra debajo del formulario el número de puntos conseguidos, junto con la dureza que has asignado a
+                la etapa y tu descripción de ella.
+            </p>
         </section>
         <section>
             <h3>Ayuda</h3>
-            <p>Documento de ayuda para el usuario sobre el manejo de las diferentes partes de la aplicacion</p>
+            <p>Documento de ayuda para el usuario sobre el manejo de las diferentes partes de la aplicación.</p>
+        </section>
+        <section>
+            <h3>Buscador</h3>
+            <p>En todas las páginas hay un buscador. Escribe un texto y pulsa la lupa o la tecla Intro: todas las
+                apariciones de ese texto en la página se resaltan en amarillo, sin distinguir entre mayúsculas y
+                minúsculas. Si haces otra búsqueda, se quita el resaltado anterior.
+            </p>
+        </section>
+        <section>
+            <h3>Menú en dispositivos móviles</h3>
+            <p>En pantallas pequeñas el menú de navegación está oculto. Pulsa el botón con el símbolo ☰ de la
+                cabecera para mostrarlo y vuelve a pulsarlo para ocultarlo.
+            </p>
+        </section>
+        <section>
+            <h3>Administración</h3>
+            <p>El enlace Admin da acceso a una zona protegida con usuario y contraseña. Desde ahí se puede crear,
+                borrar e inicializar la base de datos, cargar las etapas, los equipos, los corredores y los
+                abandonos, y obtener las clasificaciones hasta una etapa concreta.
+            </p>
         </section>
     </main>
 

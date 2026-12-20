@@ -38,15 +38,12 @@ class Ciudad {
     }
 
     escribeCoordenadas() {
-
-        const seccion = document.createElement("section");
-        const main = document.querySelector("main");
+        const seccion = document.querySelector("main section");
 
         const parrafo = document.createElement("p");
         parrafo.textContent = "Coordenadas: " + this.#coordenadas;
 
         seccion.appendChild(parrafo);
-        main.appendChild(seccion);
     }
 
     getMeteorologia() {
@@ -79,13 +76,21 @@ class Ciudad {
             presion: $("pressure", datos).attr("value"),
             velocidad: $("speed", datos).attr("value"),
             direccion: $("direction", datos).attr("name"),
-            amanecer: $("sun", datos).attr("rise"),
-            anochecer: $("sun", datos).attr("set"),
+            amanecer: this.formatearHora($("sun", datos).attr("rise")),
+            anochecer: this.formatearHora($("sun", datos).attr("set")),
             icono: $("weather", datos).attr("icon"),
             descripcion: $("weather", datos).attr("value")
         };
 
 
+    }
+
+    formatearHora(fechaUTC) {
+        return new Date(fechaUTC + "Z").toLocaleTimeString("es-ES", {
+            hour: "2-digit",
+            minute: "2-digit",
+            timeZone: "Europe/Madrid"
+        });
     }
 
     mostrarMeteorologia() {

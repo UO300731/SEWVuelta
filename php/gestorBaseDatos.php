@@ -23,7 +23,6 @@ class GestorBaseDatos
     private string $password;
     private string $database;
 
-    /* TODO: Declaración de atributos de la clase */
 
     public function __construct(string $servidor, string $usuario, string $password, string $bdName)
     {
@@ -72,7 +71,7 @@ class GestorBaseDatos
         return $contenido;
     }
 
-    /* TODO: Crea la base de datos y todas sus tablas ejecutando el script SQL inicial */
+    /* Crea la base de datos y todas sus tablas ejecutando el script SQL inicial */
     /* Requiere control de excepciones y finally */
     public function crearBaseDatos(): string
     {
@@ -117,7 +116,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Elimina por completo la base de datos (estructura y datos) ejecutando el script SQL de borrado */
+    /* Elimina por completo la base de datos (estructura y datos) ejecutando el script SQL de borrado */
     /* Requiere control de excepciones y finally */
     public function borrarBaseDatos(): string
     {
@@ -143,7 +142,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Vacía el contenido de todas las tablas ejecutando el script SQL de reinicialización */
+    /* Vacía el contenido de todas las tablas ejecutando el script SQL de reinicialización */
     /* Es necesario rereactivar las claves foráneas antes de finalizar el método */
     /* Requiere control de excepciones y finally */
     public function inicializarBaseDatos(): string
@@ -189,7 +188,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Carga la información de las 21 etapas de la carrera desde el archivo en formato CSV (etapas.csv) */
+    /*  Carga la información de las 21 etapas de la carrera desde el archivo en formato CSV (etapas.csv) */
     /* Requiere control de excepciones y finally */
     public function cargarCSV(): string
     {
@@ -254,7 +253,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Carga los equipos y sus corredores desde el archivo en formato JSON (lavuelta.json) */
+    /*  Carga los equipos y sus corredores desde el archivo en formato JSON (lavuelta.json) */
     /* Requiere control de excepciones y finally */
     public function cargarJSON(): string
     {
@@ -339,7 +338,6 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Carga los abandonos de la carrera desde el archivo en formato XML (abandonos.xml) */
     /* Requiere control de excepciones y finally */
     public function cargarXML(): string
     {
@@ -404,7 +402,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO */
+   
     /* Llama al scraper para obtener los corredores clasificados en una etapa concreta */
     /* Para la etapa 21 los datos se leen de etapa21.csv */
     /* Requiere control de excepciones y finally en la lectura del fichero csv */
@@ -454,7 +452,6 @@ class GestorBaseDatos
         return $scraper->procesar();
     }
 
-    /* TODO: Vacía las clasificaciones previas y carga desde la etapa 1 hasta la etapa indicada utilizando el método descargarDatosEtapa */
     /* Se debe configurar el tiempo limite con set_time_limit para evitar el limite de tiempo de PHP para operaciones largas */
     /* Requiere control de excepciones y finally */
     public function obtenerClasificacionEtapas(int $etapa): string
@@ -521,7 +518,7 @@ class GestorBaseDatos
         } catch (mysqli_sql_exception $e) {
 
             if ((int) $e->getCode() === 1452) {
-                return "Error MySQL: No se pudieron cargar los abandonos porque hay corredores o etapas que no existen en la base de datos. "
+                return "Error MySQL: hay corredores o etapas que no existen en la base de datos; carga antes las etapas y los corredores "
                     . "Recuerda que debes cargar primero las etapas y los corredores antes de cargar los abandonos. "
                     . "Motivo técnico: " . htmlspecialchars($e->getMessage());
             }
@@ -541,7 +538,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Método que abre una única conexión, detecta cual es la última etapa y devuelve todos los datos de las clasificaciones */
+    /*  Método que abre una única conexión, detecta cual es la última etapa y devuelve todos los datos de las clasificaciones */
     /* Requiere control de excepciones y finally */
     public function obtenerDatosClasificaciones(): array
     {
@@ -599,7 +596,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Devuelve el texto ("Salida > Llegada - dd/mm/aaaa") de una etapa concreta */
+    /*  Devuelve el texto ("Salida > Llegada - dd/mm/aaaa") de una etapa concreta */
     private function obtenerInfoEtapa(mysqli $conexion, int $etapa): string
     {
         $stmt = null;
@@ -632,7 +629,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Clasificación individual de una etapa concreta */
+    /* Clasificación individual de una etapa concreta */
     private function obtenerClasificacionEtapaIndividual(mysqli $conexion, int $etapa): array
     {
         $stmt = null;
@@ -670,7 +667,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Clasificación general individual acumulada hasta $hastaEtapa */
+    /* Clasificación general individual acumulada hasta $hastaEtapa */
     private function obtenerClasificacionGeneral(mysqli $conexion, int $hastaEtapa): array
     {
         $stmt = null;
@@ -711,7 +708,7 @@ class GestorBaseDatos
         }
     }
 
-    /* TODO: Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
+    /* Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
     private function obtenerClasificacionEquipos(mysqli $conexion, int $hastaEtapa): array
     {
         $stmt = null;

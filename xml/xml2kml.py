@@ -5,7 +5,6 @@
 Genera un archivo KML a partir de un archivo XML
 con la información de una etapa de La Vuelta.
 
-@author: Universidad de Oviedo
 """
 
 import xml.etree.ElementTree as ET
@@ -30,40 +29,45 @@ class Kml(object):
     def addPlacemark(self, nombre, descripcion, long, lat, alt,
                      modoAltitud, color):
         """
-        Añade un elemento <Placemark> con un punto <Point>
+        Añade un elemento <Placemark> con un punto <Point>.
+        Orden de hijos según el esquema KML 2.2:
+        name, description, Style y, después, la geometría.
         """
         pm = ET.SubElement(self.doc, 'Placemark')
         ET.SubElement(pm, 'name').text = nombre
         ET.SubElement(pm, 'description').text = descripcion
 
-        punto = ET.SubElement(pm, 'Point')
-        ET.SubElement(punto, 'coordinates').text = \
-            '{},{},{}'.format(long, lat, alt)
-        ET.SubElement(punto, 'altitudeMode').text = modoAltitud
-
         estilo = ET.SubElement(pm, 'Style')
         icono = ET.SubElement(estilo, 'IconStyle')
         ET.SubElement(icono, 'color').text = color
 
+        punto = ET.SubElement(pm, 'Point')
+        ET.SubElement(punto, 'altitudeMode').text = modoAltitud
+        ET.SubElement(punto, 'coordinates').text = \
+            '{},{},{}'.format(long, lat, alt)
+
     def addLineString(self, nombre, extrude, tesela,
                       listaCoordenadas, modoAltitud, color, ancho):
         """
-        Añade un elemento <Placemark> con una línea <LineString>
+        Añade un elemento <Placemark> con una línea <LineString>.
+        El nombre se coloca el primero dentro de <Document>.
         """
-        ET.SubElement(self.doc, 'name').text = nombre
+        titulo = ET.Element('name')
+        titulo.text = nombre
+        self.doc.insert(0, titulo)
 
         pm = ET.SubElement(self.doc, 'Placemark')
-        ls = ET.SubElement(pm, 'LineString')
-
-        ET.SubElement(ls, 'extrude').text = extrude
-        ET.SubElement(ls, 'tessellation').text = tesela
-        ET.SubElement(ls, 'coordinates').text = listaCoordenadas
-        ET.SubElement(ls, 'altitudeMode').text = modoAltitud
 
         estilo = ET.SubElement(pm, 'Style')
         linea = ET.SubElement(estilo, 'LineStyle')
         ET.SubElement(linea, 'color').text = color
         ET.SubElement(linea, 'width').text = ancho
+
+        ls = ET.SubElement(pm, 'LineString')
+        ET.SubElement(ls, 'extrude').text = extrude
+        ET.SubElement(ls, 'tessellate').text = tesela
+        ET.SubElement(ls, 'altitudeMode').text = modoAltitud
+        ET.SubElement(ls, 'coordinates').text = listaCoordenadas
 
     def escribir(self, nombreArchivoKML):
         """
@@ -84,7 +88,7 @@ class Kml(object):
         """
         print("\nElemento raiz = ", self.raiz.tag)
 
-        if self.raiz.text != None:
+        if self.raiz.text is not None:
             print("Contenido = ", self.raiz.text.strip('\n'))
         else:
             print("Contenido = ", self.raiz.text)
@@ -94,7 +98,7 @@ class Kml(object):
         for hijo in self.raiz.findall('.//'):
             print("\nElemento = ", hijo.tag)
 
-            if hijo.text != None:
+            if hijo.text is not None:
                 print("Contenido = ", hijo.text.strip('\n'))
             else:
                 print("Contenido = ", hijo.text)
@@ -108,6 +112,15 @@ class Xml2Kml(object):
     Lee el archivo XML de la etapa mediante XPath
     y genera un archivo KML.
     """
+
+    # Colores en formato KML aabbggrr (sin '#')
+    COLOR_ROJO = 'ff0000ff'
+    COLOR_VERDE = 'ff00ff00'
+    COLOR_AZUL = 'ffff0000'
+    COLOR_AMARILLO = 'ff00ffff'
+
+    # Número máximo de puntos anónimos que se dibujan
+    MAXIMO_PUNTOS = 30
 
     def __init__(self):
         """
@@ -123,176 +136,171 @@ class Xml2Kml(object):
         try:
             self.arbol = ET.parse(self.nombreXML)
         except IOError:
-            print('No se encuentra el archivo ', self.nombreXML)
-            exit()
-        except ET.ParseError:
-            print(
-                "Error procesando el archivo XML = ",
-                self.nombreXML
+            raise IOError(
+                'No se encuentra el archivo ' + self.nombreXML
             )
-            exit()
+        except ET.ParseError:
+            raise ET.ParseError(
+                'Error procesando el archivo XML = ' + self.nombreXML
+            )
 
         self.raiz = self.arbol.getroot()
         self.nuevoKML = Kml()
+
+    # ------------------------------------------------------------------
+    # Lectura de datos del XML mediante expresiones XPath
+    # ------------------------------------------------------------------
+
+    def obtenerTexto(self, elemento, ruta):
+        """
+        Devuelve el texto del hijo indicado por la expresión XPath
+        o None si ese hijo no existe.
+        """
+        hijo = elemento.find(ruta, self.namespaces)
+
+        if hijo is None:
+            return None
+
+        return hijo.text
 
     def obtenerCoordenadas(self, elemento):
         """
         Obtiene las coordenadas de un elemento mediante XPath.
         """
-        longitud = elemento.find(
-            'uniovi:longitud',
-            self.namespaces
-        ).text
-
-        latitud = elemento.find(
-            'uniovi:latitud',
-            self.namespaces
-        ).text
-
-        altitud = elemento.find(
-            'uniovi:altitud',
-            self.namespaces
-        ).text
+        longitud = self.obtenerTexto(elemento, 'uniovi:longitud')
+        latitud = self.obtenerTexto(elemento, 'uniovi:latitud')
+        altitud = self.obtenerTexto(elemento, 'uniovi:altitud')
 
         return longitud, latitud, altitud
+
+    def obtenerNombreEtapa(self):
+        """
+        Obtiene el nombre de la etapa.
+        """
+        return self.obtenerTexto(self.raiz, './uniovi:nombre')
+
+    def obtenerKilometros(self):
+        """
+        Obtiene la longitud total de la etapa (km).
+        """
+        return float(
+            self.obtenerTexto(self.raiz, './/uniovi:kilometros')
+        )
+
+    def obtenerElementoSalida(self):
+        """
+        Obtiene el elemento salida.
+        """
+        return self.raiz.find('.//uniovi:salida', self.namespaces)
+
+    def obtenerElementoMeta(self):
+        """
+        Obtiene el elemento meta.
+        """
+        return self.raiz.find('.//uniovi:meta', self.namespaces)
+
+    def obtenerElementosHitos(self):
+        """
+        Obtiene la lista de hitos.
+        """
+        return self.raiz.findall('.//uniovi:hito', self.namespaces)
+
+    def obtenerElementosPuntos(self):
+        """
+        Obtiene la lista de puntos anónimos (máximo MAXIMO_PUNTOS).
+        """
+        puntos = self.raiz.findall('.//uniovi:punto', self.namespaces)
+
+        return puntos[:self.MAXIMO_PUNTOS]
+
+    def obtenerDistanciaElemento(self, elemento):
+        """
+        Obtiene la distancia (km) desde la salida de un punto o hito.
+        """
+        return float(
+            self.obtenerTexto(elemento, 'uniovi:distancia')
+        )
+
+    def obtenerDistancia(self, elemento):
+        """
+        Devuelve la distancia de una tupla
+        (distancia, longitud, latitud, altitud).
+        Se usa como clave para ordenar la ruta.
+        """
+        return elemento[0]
+
+    # ------------------------------------------------------------------
+    # Marcadores (placemarks)
+    # ------------------------------------------------------------------
 
     def obtenerSalida(self):
         """
         Obtiene la salida y la añade al archivo KML.
         """
-        salida = self.raiz.find(
-            './/uniovi:salida',
-            self.namespaces
-        )
-
-        longitud, latitud, altitud = \
-            self.obtenerCoordenadas(salida)
-
-        lugar = salida.find(
-            'uniovi:lugar',
-            self.namespaces
-        ).text
+        salida = self.obtenerElementoSalida()
+        longitud, latitud, altitud = self.obtenerCoordenadas(salida)
+        lugar = self.obtenerTexto(salida, 'uniovi:lugar')
 
         self.nuevoKML.addPlacemark(
-            'Salida',
-            lugar,
-            longitud,
-            latitud,
-            altitud,
-            'absolute',
-            '#ff0000ff'
+            'Salida', lugar, longitud, latitud, altitud,
+            'absolute', self.COLOR_ROJO
         )
-
-        return longitud, latitud, altitud
 
     def obtenerMeta(self):
         """
         Obtiene la meta y la añade al archivo KML.
         """
-        meta = self.raiz.find(
-            './/uniovi:meta',
-            self.namespaces
-        )
-
-        longitud, latitud, altitud = \
-            self.obtenerCoordenadas(meta)
-
-        lugar = meta.find(
-            'uniovi:lugar',
-            self.namespaces
-        ).text
+        meta = self.obtenerElementoMeta()
+        longitud, latitud, altitud = self.obtenerCoordenadas(meta)
+        lugar = self.obtenerTexto(meta, 'uniovi:lugar')
 
         self.nuevoKML.addPlacemark(
-            'Meta',
-            lugar,
-            longitud,
-            latitud,
-            altitud,
-            'absolute',
-            '#ff0000ff'
+            'Meta', lugar, longitud, latitud, altitud,
+            'absolute', self.COLOR_ROJO
         )
-
-        return longitud, latitud, altitud
 
     def obtenerHitos(self):
         """
         Obtiene los hitos y los añade al archivo KML.
+        Los sprints en azul y los puertos de montaña en verde.
         """
-        hitos = self.raiz.findall(
-            './/uniovi:hito',
-            self.namespaces
-        )
+        for hito in self.obtenerElementosHitos():
+            tipo = self.obtenerTexto(hito, 'uniovi:tipo')
+            longitud, latitud, altitud = self.obtenerCoordenadas(hito)
+            distancia = self.obtenerTexto(hito, 'uniovi:distancia')
 
-        for hito in hitos:
-            tipo = hito.find(
-                'uniovi:tipo',
-                self.namespaces
-            ).text
-
-            print("Hito:", tipo)
-
-            longitud, latitud, altitud = \
-                self.obtenerCoordenadas(hito)
-
-            distancia = hito.find(
-                'uniovi:distancia',
-                self.namespaces
-            ).text
-
-            if tipo == 'sprint intermedio':
-                color = '#FFFF0000'
+            if tipo.startswith('sprint'):
+                color = self.COLOR_AZUL
             else:
-                color = '#FF00FF00'
+                color = self.COLOR_VERDE
 
             self.nuevoKML.addPlacemark(
-                tipo,
-                'Distancia: ' + distancia + ' km',
-                longitud,
-                latitud,
-                altitud,
-                'absolute',
-                color
+                tipo, 'Distancia: ' + distancia + ' km',
+                longitud, latitud, altitud,
+                'absolute', color
             )
 
     def obtenerPuntosAnonimos(self):
         """
-        Obtiene los puntos y los añade al archivo KML.
+        Obtiene los puntos anónimos y los añade al archivo KML.
         """
-        puntos = self.raiz.findall(
-            './/uniovi:punto',
-            self.namespaces
-        )
+        for punto in self.obtenerElementosPuntos():
+            longitud, latitud, altitud = self.obtenerCoordenadas(punto)
+            distancia = self.obtenerTexto(punto, 'uniovi:distancia')
+            nombre = self.obtenerTexto(punto, 'uniovi:nombre')
 
-        puntos = puntos[:30]
-
-        for punto in puntos:
-            longitud, latitud, altitud = \
-                self.obtenerCoordenadas(punto)
-
-            distancia = punto.find(
-                'uniovi:distancia',
-                self.namespaces
-            ).text
-
-            nombre = punto.find(
-                'uniovi:nombre',
-                self.namespaces
-            )
-
-            if nombre is not None:
-                nombre = nombre.text
-            else:
+            if nombre is None:
                 nombre = ''
 
             self.nuevoKML.addPlacemark(
-                nombre,
-                'Distancia: ' + distancia + ' km',
-                longitud,
-                latitud,
-                altitud,
-                'absolute',
-                '#ff00ffff'
+                nombre, 'Distancia: ' + distancia + ' km',
+                longitud, latitud, altitud,
+                'absolute', self.COLOR_AMARILLO
             )
+
+    # ------------------------------------------------------------------
+    # Línea del recorrido
+    # ------------------------------------------------------------------
 
     def obtenerCoordenadasRuta(self):
         """
@@ -301,85 +309,32 @@ class Xml2Kml(object):
         """
         elementos = []
 
-        # Salida
-        salida = self.raiz.find(
-            './/uniovi:salida',
-            self.namespaces
+        # Salida (distancia 0)
+        longitud, latitud, altitud = self.obtenerCoordenadas(
+            self.obtenerElementoSalida()
         )
+        elementos.append((0.0, longitud, latitud, altitud))
 
-        longitud, latitud, altitud = \
-            self.obtenerCoordenadas(salida)
+        # Puntos anónimos y hitos
+        for elemento in (
+            self.obtenerElementosPuntos() + self.obtenerElementosHitos()
+        ):
+            longitud, latitud, altitud = self.obtenerCoordenadas(elemento)
+            elementos.append((
+                self.obtenerDistanciaElemento(elemento),
+                longitud, latitud, altitud
+            ))
 
+        # Meta (distancia total de la etapa)
+        longitud, latitud, altitud = self.obtenerCoordenadas(
+            self.obtenerElementoMeta()
+        )
         elementos.append(
-            (0.0, longitud, latitud, altitud)
-        )
-
-        # Puntos
-        puntos = self.raiz.findall(
-            './/uniovi:punto',
-            self.namespaces
-        )
-
-        puntos = puntos[:30]
-
-        for punto in puntos:
-            longitud, latitud, altitud = \
-                self.obtenerCoordenadas(punto)
-
-            distancia = float(
-                punto.find(
-                    'uniovi:distancia',
-                    self.namespaces
-                ).text
-            )
-
-            elementos.append(
-                (distancia, longitud, latitud, altitud)
-            )
-
-        # Hitos
-        hitos = self.raiz.findall(
-            './/uniovi:hito',
-            self.namespaces
-        )
-
-        for hito in hitos:
-            longitud, latitud, altitud = \
-                self.obtenerCoordenadas(hito)
-
-            distancia = float(
-                hito.find(
-                    'uniovi:distancia',
-                    self.namespaces
-                ).text
-            )
-
-            elementos.append(
-                (distancia, longitud, latitud, altitud)
-            )
-
-        # Meta
-        meta = self.raiz.find(
-            './/uniovi:meta',
-            self.namespaces
-        )
-
-        longitud, latitud, altitud = \
-            self.obtenerCoordenadas(meta)
-
-        distanciaMeta = float(
-            self.raiz.find(
-                './/uniovi:kilometros',
-                self.namespaces
-            ).text
-        )
-
-        elementos.append(
-            (distanciaMeta, longitud, latitud, altitud)
+            (self.obtenerKilometros(), longitud, latitud, altitud)
         )
 
         # Ordenar por distancia
-        elementos.sort(key=lambda elemento: elemento[0])
+        elementos.sort(key=self.obtenerDistancia)
 
         listaCoordenadas = ""
 
@@ -395,18 +350,26 @@ class Xml2Kml(object):
     def crearLinea(self, listaCoordenadas):
         """
         Crea la línea que representa el recorrido de la etapa.
+        El nombre se lee del XML.
         """
         self.nuevoKML.addLineString(
-            "Etapa Vera-Calar Alto",
+            "Etapa " + self.obtenerNombreEtapa(),
             "1",
             "1",
             listaCoordenadas,
             "clampToGround",
-            "#ff0000ff",
+            self.COLOR_ROJO,
             "5"
         )
 
+    # ------------------------------------------------------------------
+    # Generación y escritura
+    # ------------------------------------------------------------------
+
     def generarKML(self):
+        """
+        Genera en memoria todos los elementos del archivo KML.
+        """
         # Añade los puntos como marcadores
         self.obtenerPuntosAnonimos()
 
@@ -447,5 +410,8 @@ class Xml2Kml(object):
 
 
 if __name__ == "__main__":
-    programa = Xml2Kml()
-    programa.main()
+    try:
+        programa = Xml2Kml()
+        programa.main()
+    except (IOError, ET.ParseError) as error:
+        print(error)

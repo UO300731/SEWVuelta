@@ -119,7 +119,7 @@ img {
     max-width: 100%;
 }
 
-/* Especificidad: 002 */
+/* Especificidad: 002,002,002 */
 main img,
 main video,
 main audio {
@@ -151,7 +151,7 @@ main section:has(> h2 + article) {
     gap: 1em;
 }
 
-/* Especificidad: 002 */
+/* Especificidad: 003 */
 main>section>div {
     height: 30em;
     width: 100%;
@@ -165,7 +165,7 @@ main>section>div {
 
 
 
-    /*Especificidad: 002*/
+    /*Especificidad: 001,002*/
     header,
     div:has(search) {
         flex-direction: column;
@@ -212,7 +212,7 @@ main>section>div {
 /* Moviles */
 @media (max-width: 768px) {
 
-    /*Especificidad: 002 */
+    /*Especificidad: 001,002 */
     header,
     div:has(search) {
         flex-direction: column;
@@ -250,6 +250,13 @@ main>section>div {
     article h2+img {
         width: 100%;
         height: auto;
+    }
+
+    /*Especificidad: 002*/
+    main pre{
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+
     }
 
 

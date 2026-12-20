@@ -31,7 +31,7 @@ hitos,puntosAnonimos,primerosClasificados,clasificacionGeneral,equipos)>
 <!ELEMENT hito (tipo,longitud,latitud,altitud,distancia)>
 
 <!ELEMENT puntosAnonimos (punto+)>
-<!ELEMENT punto (nombre,longitud,latitud,altitud,distancia)>
+<!ELEMENT punto (nombre?,longitud,latitud,altitud,distancia)>
 
 <!ELEMENT primerosClasificados (primero,segundo,tercero)>
 <!ELEMENT primero (nombre)>

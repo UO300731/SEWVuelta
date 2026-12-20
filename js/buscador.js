@@ -7,7 +7,7 @@ class Buscador {
         if (img) {
             img.addEventListener("click", this.buscar.bind(this));
         }
-        
+
         const input = document.querySelector("search input");
         if (input) {
             input.addEventListener("keypress", (event) => {
@@ -21,7 +21,7 @@ class Buscador {
     buscar(event) {
         this.limpiar_busqueda();
         const resultados = [];
-        input = document.querySelector("search input");
+        const input = document.querySelector("search input");
 
         if (!input) {
             return;
@@ -33,7 +33,10 @@ class Buscador {
             return;
         }
 
-        const regexp = new RegExp(valor, "gi");
+        const valorEscapado = valor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+        const regexp = new RegExp(valorEscapado, "gi");
+
         const tree = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         let node = tree.nextNode();
 
@@ -50,7 +53,7 @@ class Buscador {
         resultados.forEach(node => {
 
             const partes = node.textContent.split(
-                new RegExp(`(${valor})`, "gi")
+                new RegExp(`(${valorEscapado})`, "gi")
             );
 
             node.replaceWith(...partes.map((parte, indice) => {

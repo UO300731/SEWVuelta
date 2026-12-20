@@ -1,4 +1,3 @@
-
 # xml2altimetria.py
 # -*- coding: utf-8 -*-
 
@@ -66,18 +65,34 @@ class Svg(object):
 
         elemento = ET.SubElement(self.raiz, 'text', atributos)
         elemento.text = str(texto)
-        
-    def addTextVertical(self, texto, x, y, tamano, color):
-        """Añade un texto escrito en vertical."""
+
+    def addTextVertical(self, texto, x, y, tamano, color,
+                        ancla="start", halo=False):
+        """
+        Añade un texto escrito en vertical (de abajo hacia arriba).
+        Con halo=True se dibuja un contorno blanco alrededor
+        de las letras para que se lean sobre las líneas.
+        """
         atributos = {
             'x': str(x),
             'y': str(y),
             'font-family': 'Arial',
             'font-size': str(tamano),
             'fill': color,
-            'text-anchor': 'start',
+            'text-anchor': ancla,
             'transform': 'rotate(-90 {}, {})'.format(x, y)
         }
+
+        if halo:
+            # Copia en blanco con contorno grueso debajo del texto
+            contorno = dict(atributos)
+            contorno['fill'] = '#ffffff'
+            contorno['stroke'] = '#ffffff'
+            contorno['stroke-width'] = '3'
+            contorno['stroke-linejoin'] = 'round'
+
+            elemento = ET.SubElement(self.raiz, 'text', contorno)
+            elemento.text = str(texto)
 
         elemento = ET.SubElement(self.raiz, 'text', atributos)
         elemento.text = str(texto)
@@ -96,6 +111,18 @@ class Svg(object):
 class Xml2Altimetria(object):
     """Lee el XML y genera la altimetría de la etapa."""
 
+    # Colores de las etiquetas
+    COLOR_TEXTO = '#222222'
+    COLOR_SPRINT = '#1565c0'
+    COLOR_PUERTO = '#2e7d32'
+    COLOR_CONECTOR = '#999999'
+
+    # Tamaño del texto de las etiquetas verticales
+    TAMANO_ETIQUETA = 11
+
+    # Separación mínima (px) entre dos etiquetas de un mismo carril
+    SEPARACION_ETIQUETAS = 14
+
     def __init__(self):
         self.nombreXML = "etapaEsquema.xml"
         self.nombreSVG = "altimetria.svg"
@@ -104,28 +131,87 @@ class Xml2Altimetria(object):
         try:
             self.arbol = ET.parse(self.nombreXML)
         except IOError:
-            print("No se encuentra el archivo", self.nombreXML)
-            exit()
+            raise IOError(
+                "No se encuentra el archivo " + self.nombreXML
+            )
         except ET.ParseError:
-            print("Error procesando el archivo", self.nombreXML)
-            exit()
+            raise ET.ParseError(
+                "Error procesando el archivo " + self.nombreXML
+            )
 
         self.raiz = self.arbol.getroot()
-        self.svg = Svg(1200, 650)
 
-        self.margenIzquierdo = 85
-        self.margenDerecho = 35
-        self.margenSuperior = 75
-        self.margenInferior = 85
+        # Dimensiones del gráfico
+        self.ancho = 1200
+        self.anchoGrafico = 1020
+        self.altoGrafico = 420
 
-        self.anchoGrafico = (
-            self.svg.ancho - self.margenIzquierdo
-            - self.margenDerecho
+        self.margenIzquierdo = 100
+        self.margenInferior = 95
+
+        # Se calcula al conocer cuántas etiquetas hay que colocar
+        self.margenSuperior = 0
+        self.svg = None
+
+    # ------------------------------------------------------------------
+    # Lectura de datos del XML mediante expresiones XPath
+    # ------------------------------------------------------------------
+
+    def obtenerTexto(self, elemento, ruta):
+        """
+        Devuelve el texto del hijo indicado por la expresión XPath
+        o None si ese hijo no existe.
+        """
+        hijo = elemento.find(ruta, self.namespaces)
+
+        if hijo is None:
+            return None
+
+        return hijo.text
+
+    def obtenerNumero(self, elemento, ruta):
+        """Devuelve como número el texto del hijo indicado."""
+        return float(self.obtenerTexto(elemento, ruta))
+
+    def obtenerElementoSalida(self):
+        """Obtiene el elemento salida."""
+        return self.raiz.find('.//uniovi:salida', self.namespaces)
+
+    def obtenerElementoMeta(self):
+        """Obtiene el elemento meta."""
+        return self.raiz.find('.//uniovi:meta', self.namespaces)
+
+    def obtenerElementosPuntos(self):
+        """Obtiene la lista de puntos anónimos."""
+        return self.raiz.findall(
+            './/uniovi:puntosAnonimos/uniovi:punto', self.namespaces
         )
-        self.altoGrafico = (
-            self.svg.alto - self.margenSuperior
-            - self.margenInferior
+
+    def obtenerElementosHitos(self):
+        """Obtiene la lista de hitos (puertos y sprints)."""
+        return self.raiz.findall(
+            './/uniovi:hitos/uniovi:hito', self.namespaces
         )
+
+    def obtenerKilometros(self):
+        """Obtiene la longitud total de la etapa (km)."""
+        return self.obtenerNumero(self.raiz, './/uniovi:kilometros')
+
+    def obtenerTitulo(self):
+        """Construye el título a partir de los datos de la etapa."""
+        numero = self.obtenerTexto(self.raiz, './uniovi:numero')
+        nombre = self.obtenerTexto(self.raiz, './uniovi:nombre')
+
+        return "Perfil de altimetría - Etapa {}: {}".format(
+            numero, nombre
+        )
+
+    def obtenerDistancia(self, dato):
+        """
+        Devuelve la distancia (primer valor) de una tupla.
+        Se usa como clave para ordenar los datos por distancia.
+        """
+        return dato[0]
 
     def obtenerCoordenadasAltimetria(self):
         """Obtiene por XPath las distancias y altitudes."""
@@ -133,68 +219,99 @@ class Xml2Altimetria(object):
         datos = []
 
         # Salida: distancia 0 km
-        salida = self.raiz.find(
-            './/uniovi:salida', self.namespaces
-        )
-        altitud = float(
-            salida.find('uniovi:altitud', self.namespaces).text
-        )
-        datos.append((0.0, altitud))
-
-        # Puntos de la etapa
-        puntos = self.raiz.findall(
-            './/uniovi:punto', self.namespaces
-        )
-
-        for punto in puntos:
-            distancia = float(
-                punto.find(
-                    'uniovi:distancia', self.namespaces
-                ).text
+        datos.append((
+            0.0,
+            self.obtenerNumero(
+                self.obtenerElementoSalida(), 'uniovi:altitud'
             )
-            altitud = float(
-                punto.find(
-                    'uniovi:altitud', self.namespaces
-                ).text
-            )
-            datos.append((distancia, altitud))
+        ))
 
-        # Hitos: puertos y sprint
-        hitos = self.raiz.findall(
-            './/uniovi:hito', self.namespaces
-        )
+        # Puntos anónimos y hitos
+        for elemento in (
+            self.obtenerElementosPuntos() + self.obtenerElementosHitos()
+        ):
+            datos.append((
+                self.obtenerNumero(elemento, 'uniovi:distancia'),
+                self.obtenerNumero(elemento, 'uniovi:altitud')
+            ))
 
-        for hito in hitos:
-            distancia = float(
-                hito.find(
-                    'uniovi:distancia', self.namespaces
-                ).text
+        # Meta: distancia total de la etapa
+        datos.append((
+            self.obtenerKilometros(),
+            self.obtenerNumero(
+                self.obtenerElementoMeta(), 'uniovi:altitud'
             )
-            altitud = float(
-                hito.find(
-                    'uniovi:altitud', self.namespaces
-                ).text
-            )
-            datos.append((distancia, altitud))
-
-        # Meta
-        meta = self.raiz.find(
-            './/uniovi:meta', self.namespaces
-        )
-        distancia = float(
-            self.raiz.find(
-                './/uniovi:kilometros', self.namespaces
-            ).text
-        )
-        altitud = float(
-            meta.find('uniovi:altitud', self.namespaces).text
-        )
-        datos.append((distancia, altitud))
+        ))
 
         # Ordenar todos los datos por distancia
-        datos.sort(key=lambda dato: dato[0])
+        datos.sort(key=self.obtenerDistancia)
 
         return datos
+
+    def obtenerEtiquetas(self):
+        """
+        Obtiene los elementos que llevan etiqueta en el gráfico.
+        Devuelve una lista de tuplas (distancia, altitud, texto, color)
+        ordenada por distancia.
+        """
+        etiquetas = []
+
+        # Salida
+        salida = self.obtenerElementoSalida()
+        lugar = self.obtenerTexto(salida, 'uniovi:lugar')
+        etiquetas.append((
+            0.0,
+            self.obtenerNumero(salida, 'uniovi:altitud'),
+            lugar.split(' - ')[0],
+            self.COLOR_TEXTO
+        ))
+
+        # Puntos anónimos que tienen nombre
+        for punto in self.obtenerElementosPuntos():
+            nombre = self.obtenerTexto(punto, 'uniovi:nombre')
+
+            if nombre is None:
+                continue
+
+            etiquetas.append((
+                self.obtenerNumero(punto, 'uniovi:distancia'),
+                self.obtenerNumero(punto, 'uniovi:altitud'),
+                nombre,
+                self.COLOR_TEXTO
+            ))
+
+        # Hitos: sprints en azul y puertos en verde
+        for hito in self.obtenerElementosHitos():
+            tipo = self.obtenerTexto(hito, 'uniovi:tipo')
+
+            if tipo.startswith('sprint'):
+                color = self.COLOR_SPRINT
+            else:
+                color = self.COLOR_PUERTO
+
+            etiquetas.append((
+                self.obtenerNumero(hito, 'uniovi:distancia'),
+                self.obtenerNumero(hito, 'uniovi:altitud'),
+                tipo,
+                color
+            ))
+
+        # Meta
+        meta = self.obtenerElementoMeta()
+        etiquetas.append((
+            self.obtenerKilometros(),
+            self.obtenerNumero(meta, 'uniovi:altitud'),
+            self.obtenerTexto(meta, 'uniovi:lugar'),
+            self.COLOR_TEXTO
+        ))
+
+        etiquetas.sort(key=self.obtenerDistancia)
+
+        return etiquetas
+
+    # ------------------------------------------------------------------
+    # Cambio de coordenadas (kilómetros y metros a píxeles)
+    # ------------------------------------------------------------------
 
     def convertirX(self, distancia, distanciaMaxima):
         """Transforma kilómetros en coordenadas horizontales."""
@@ -210,6 +327,106 @@ class Xml2Altimetria(object):
             + (altitudMaxima - altitud)
             / altitudMaxima * self.altoGrafico
         )
+
+    # ------------------------------------------------------------------
+    # Colocación de las etiquetas verticales sin que se solapen
+    # ------------------------------------------------------------------
+
+    def estimarLongitud(self, texto):
+        """Estima la longitud en píxeles de un texto."""
+        return len(texto) * self.TAMANO_ETIQUETA * 0.5
+
+    def asignarCarriles(self, etiquetas, distanciaMaxima):
+        """
+        Reparte las etiquetas en carriles. Una etiqueta pasa al
+        carril siguiente si quedaría pegada a otra del mismo carril.
+        Devuelve la lista de carriles (uno por etiqueta) y la
+        altura que necesita cada carril.
+        """
+        ultimaX = []
+        carriles = []
+        alturas = []
+
+        for distancia, altitud, texto, color in etiquetas:
+            x = self.convertirX(distancia, distanciaMaxima)
+            carril = 0
+
+            while (
+                carril < len(ultimaX)
+                and x - ultimaX[carril] < self.SEPARACION_ETIQUETAS
+            ):
+                carril += 1
+
+            if carril == len(ultimaX):
+                ultimaX.append(x)
+                alturas.append(0)
+            else:
+                ultimaX[carril] = x
+
+            alturas[carril] = max(
+                alturas[carril], self.estimarLongitud(texto)
+            )
+            carriles.append(carril)
+
+        return carriles, alturas
+
+    def calcularBasesCarriles(self, alturas):
+        """
+        Calcula el margen superior del gráfico y la coordenada
+        vertical donde empieza el texto de cada carril.
+        """
+        separacionCarriles = 10
+        separacionGrafico = 12
+        margenTitulo = 55
+
+        self.margenSuperior = (
+            margenTitulo + sum(alturas)
+            + separacionCarriles * (len(alturas) - 1)
+            + separacionGrafico
+        )
+
+        bases = []
+        base = self.margenSuperior - separacionGrafico
+
+        for altura in alturas:
+            bases.append(base)
+            base = base - altura - separacionCarriles
+
+        return bases
+
+    def dibujarEtiquetas(self, etiquetas, carriles, bases,
+                         distanciaMaxima, altitudMaxima):
+        """Dibuja las etiquetas verticales con su línea de unión."""
+
+        posiciones = []
+
+        # Primero las líneas, para que queden debajo de los textos
+        for etiqueta, carril in zip(etiquetas, carriles):
+            distancia, altitud, texto, color = etiqueta
+
+            x = self.convertirX(distancia, distanciaMaxima)
+            yPunto = self.convertirY(altitud, altitudMaxima)
+            yBase = bases[carril]
+
+            self.svg.addLine(
+                x, yBase + 3, x, yPunto, self.COLOR_CONECTOR, 1
+            )
+            posiciones.append((x, yBase))
+
+        # Después los textos
+        for etiqueta, posicion in zip(etiquetas, posiciones):
+            texto = etiqueta[2]
+            color = etiqueta[3]
+            x, yBase = posicion
+
+            self.svg.addTextVertical(
+                texto, x - 3, yBase,
+                self.TAMANO_ETIQUETA, color, halo=True
+            )
+
+    # ------------------------------------------------------------------
+    # Dibujo del gráfico
+    # ------------------------------------------------------------------
 
     def dibujarEjes(self, distanciaMaxima, altitudMaxima):
         """Dibuja los ejes y las líneas de la escala."""
@@ -250,16 +467,17 @@ class Xml2Altimetria(object):
             xInicio, yFin, xFin, yFin, '#222222', 2
         )
 
+        # Títulos de los ejes
         self.svg.addText(
             "Distancia (km)",
             xInicio + self.anchoGrafico / 2,
             yFin + 60, 16, '#222222'
         )
 
-        self.svg.addText(
+        self.svg.addTextVertical(
             "Altitud (m)",
-            25, yInicio + self.altoGrafico / 2,
-            15, '#222222'
+            30, yInicio + self.altoGrafico / 2,
+            15, '#222222', ancla="middle"
         )
 
     def dibujarPerfil(self, datos, distanciaMaxima, altitudMaxima):
@@ -297,119 +515,12 @@ class Xml2Altimetria(object):
             " ".join(coordenadas),
             '#cc2222', 3, 'none'
         )
-        
-    def dibujarNombresPuntos(self, distanciaMaxima, altitudMaxima):
-        # Altura de las etiquetas de los puntos normales
-        alturaNombrePuntos = self.margenSuperior + 20
-
-        # Altura diferente para las etiquetas de los hitos
-        alturaNombreHitos = self.margenSuperior + 150
-
-        # Dibujar los nombres de los puntos anónimos que tengan nombre
-        puntos = self.raiz.findall(
-            './/uniovi:puntosAnonimos/uniovi:punto',
-            self.namespaces
-        )
-
-        for punto in puntos:
-            nombre = punto.find('uniovi:nombre', self.namespaces)
-            distancia = punto.find('uniovi:distancia', self.namespaces)
-            altitud = punto.find('uniovi:altitud', self.namespaces)
-
-            # Algunos puntos no tienen nombre
-            if nombre is None or distancia is None or altitud is None:
-                continue
-
-            x = self.convertirX(float(distancia.text), distanciaMaxima)
-            yPunto = self.convertirY(float(altitud.text), altitudMaxima)
-
-            # Línea que conecta el nombre con el punto del perfil
-            self.svg.addLine(
-                x, alturaNombrePuntos + 5,
-                x, yPunto, '#222222', 1
-            )
-
-            # Nombre del punto en vertical
-            self.svg.addTextVertical(
-                nombre.text, x - 3,
-                alturaNombrePuntos, 11, '#222222'
-            )
-
-        # Dibujar los nombres de los hitos en otra altura
-        hitos = self.raiz.findall(
-            './/uniovi:hitos/uniovi:hito',
-            self.namespaces
-        )
-
-        for hito in hitos:
-            tipo = hito.find('uniovi:tipo', self.namespaces)
-            distancia = hito.find('uniovi:distancia', self.namespaces)
-            altitud = hito.find('uniovi:altitud', self.namespaces)
-
-            if tipo is None or distancia is None or altitud is None:
-                continue
-
-            x = self.convertirX(float(distancia.text), distanciaMaxima)
-            yPunto = self.convertirY(float(altitud.text), altitudMaxima)
-
-           
-
-            # Tipo de hito en vertical
-        self.svg.addTextVertical(
-                tipo.text, x - 3,
-                alturaNombreHitos, 11, '#222222'
-            )
-
-        # Dibujar el nombre de la salida obtenido del XML
-        salida = self.raiz.find('.//uniovi:salida', self.namespaces)
-
-        if salida is not None:
-            nombreSalida = salida.find('uniovi:lugar', self.namespaces)
-            altitudSalida = salida.find('uniovi:altitud', self.namespaces)
-
-            if nombreSalida is not None and altitudSalida is not None:
-                x = self.convertirX(0, distanciaMaxima)
-                yPunto = self.convertirY(
-                    float(altitudSalida.text), altitudMaxima
-                    )
-
-                self.svg.addLine(
-                    x, alturaNombrePuntos + 5,
-                    x, yPunto, '#222222', 1
-                )
-
-                self.svg.addTextVertical(
-                    nombreSalida.text.split(' - ')[0], x - 3,
-                    alturaNombrePuntos, 11, '#222222'
-                )
-
-        # Dibujar el nombre de la meta obtenido del XML
-        meta = self.raiz.find('.//uniovi:meta', self.namespaces)
-
-        if meta is not None:
-            nombreMeta = meta.find('uniovi:lugar', self.namespaces)
-            altitudMeta = meta.find('uniovi:altitud', self.namespaces)
-
-            if nombreMeta is not None and altitudMeta is not None:
-                x = self.convertirX(distanciaMaxima, distanciaMaxima)
-                yPunto = self.convertirY(
-                    float(altitudMeta.text), altitudMaxima
-                )
-
-                self.svg.addLine(
-                    x, alturaNombrePuntos + 5,
-                    x, yPunto, '#222222', 1
-                )
-
-                self.svg.addTextVertical(
-                    nombreMeta.text, x - 3,
-                    alturaNombrePuntos, 11, '#222222'
-                )
 
     def generarSVG(self):
         """Genera el perfil completo de altimetría."""
 
         datos = self.obtenerCoordenadasAltimetria()
+        etiquetas = self.obtenerEtiquetas()
 
         distanciaMaxima = max(dato[0] for dato in datos)
         altitudRealMaxima = max(dato[1] for dato in datos)
@@ -419,15 +530,28 @@ class Xml2Altimetria(object):
             int(altitudRealMaxima / 500) + 1
         ) * 500
 
+        # Colocar las etiquetas y calcular el alto del dibujo
+        carriles, alturas = self.asignarCarriles(
+            etiquetas, distanciaMaxima
+        )
+        bases = self.calcularBasesCarriles(alturas)
+
+        alto = int(
+            self.margenSuperior + self.altoGrafico
+            + self.margenInferior
+        )
+        self.svg = Svg(self.ancho, alto)
+
         self.svg.addText(
-            "Perfil de altimetría - La Vuelta 2026",
-            self.svg.ancho / 2, 35, 23, '#222222',
+            self.obtenerTitulo(),
+            self.ancho / 2, 32, 23, '#222222',
             negrita=True
         )
 
         self.dibujarPerfil(datos, distanciaMaxima, altitudMaxima)
         self.dibujarEjes(distanciaMaxima, altitudMaxima)
-        self.dibujarNombresPuntos(
+        self.dibujarEtiquetas(
+            etiquetas, carriles, bases,
             distanciaMaxima, altitudMaxima
         )
 
@@ -440,5 +564,8 @@ class Xml2Altimetria(object):
 
 
 if __name__ == "__main__":
-    programa = Xml2Altimetria()
-    programa.main()
+    try:
+        programa = Xml2Altimetria()
+        programa.main()
+    except (IOError, ET.ParseError) as error:
+        print(error)

@@ -1,23 +1,23 @@
 
-class Noticias{
+class Noticias {
 
     #busqueda
     #url
 
 
-    constructor(busqueda,url){
-        this.#busqueda=busqueda;
-        this.#url=url;
+    constructor(busqueda, url) {
+        this.#busqueda = busqueda;
+        this.#url = url;
     }
 
     buscar() {
-    
-        return fetch(this.#url+"&search="+encodeURIComponent(this.#busqueda)).then(respuesta => {
+
+        return fetch(this.#url + "&search=" + encodeURIComponent(this.#busqueda)).then(respuesta => {
             if (!respuesta.ok) {
                 throw new Error('Error al obtener las noticias');
             }
             return respuesta.json();
-            }).then(datos => {
+        }).then(datos => {
             return datos;
         }).catch(error => {
             console.error('Error:', error);
@@ -36,7 +36,7 @@ class Noticias{
                 entradilla: noticia.description,
                 enlace: noticia.url
             };
-           
+
 
             noticiasProcesadas.push(noticiaProcesada);
 
@@ -46,34 +46,44 @@ class Noticias{
 
     }
 
-   mostrarNoticias(noticias) {
+    mostrarNoticias(noticias) {
 
-    
-    noticias.forEach(noticia => {
+        const section = document.createElement("section");
 
-        const article = document.createElement("article");
+        const h2 = document.createElement("h2");
+        h2.textContent = "Noticias";
 
-        const h3 = document.createElement("h3");
-        h3.textContent = noticia.titular;
+        section.insertAdjacentElement("beforeend", h2);
 
-        const p = document.createElement("p");
-        p.textContent = noticia.entradilla;
+        noticias.forEach(noticia => {
 
-        const enlace = document.createElement("a");
-        enlace.href = noticia.enlace;
-        enlace.textContent = "Leer noticia";
+            const article = document.createElement("article");
 
-        article.appendChild(h3);
-        article.appendChild(p);
-        article.appendChild(enlace);
+            const h3 = document.createElement("h3");
+            h3.textContent = noticia.titular;
 
-        $("main section").append(article);
+            const p = document.createElement("p");
+            p.textContent = noticia.entradilla;
 
-    });
+            const enlace = document.createElement("a");
+            enlace.href = noticia.enlace;
+            enlace.textContent = "Leer noticia";
 
-    
+            article.appendChild(h3);
+            article.appendChild(p);
+            article.appendChild(enlace);
+
+            section.insertAdjacentElement("beforeend", article);
+
+        });
+
+        document.querySelector("main").insertAdjacentElement("beforeend", section);
 
     }
+
+
+
+
 }
 url = "https://api.thenewsapi.com/v1/news/all?api_token=ayaUHELiElZxzDBNx5tddcfqasMo74aqUykHElks&language=es";
 const noticias = new Noticias("Vuelta Ciclista a España 2026 Groupama-FDJ", url);

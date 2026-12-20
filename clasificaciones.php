@@ -30,7 +30,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
 </head>
 
 <body>
-    <!-- contenido de clasificaciones.html  -->
+    <!-- contenido de clasificaciones.php  -->
     <header>
         <h1><a href="./index.html" title="Página principal de LaVuelta2026">LaVuelta2026</a></h1>
         <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
@@ -39,7 +39,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
             <a href="./ciclista.html" title="Documento ciclista del proyecto">Ciclista</a>
             <a href="./equipo.html" title="Documento equipo del proyecto">Equipo</a>
             <a href="./etapa.html" title="Documento etapa del proyecto">Etapa</a>
-            <a href="./meteorologia.html" title="Documento metereologia del proyecto">Metereologia</a>
+            <a href="./meteorologia.html" title="Documento meteorologia del proyecto">Meteorologia</a>
             <a href="./clasificaciones.php" title="Documento clasificaciones del proyecto" aria-current="page">Clasificaciones</a>
             <a href="./juegos.html" title="Documento juegos del proyecto">Juegos</a>
             <a href="./ayuda.html" title="Documento ayuda del proyecto">Ayuda</a>
@@ -52,7 +52,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
             <label for="busqueda">
                 <img alt="icono lupa" src="multimedia/buscador.png" />
             </label>
-            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…">
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
         </search>
         <a href="php/admin.php" title="Acceso al apartado administrador">
             <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" />

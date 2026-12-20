@@ -1,5 +1,5 @@
 
-class Carrusel{
+class Carrusel {
 
     #busqueda;
     #actual;
@@ -13,32 +13,32 @@ class Carrusel{
         this.#fotografias = [];
     }
 
-    getFotografias(){
+    getFotografias() {
         var flickrAPI = "https://api.flickr.com/services/feeds/photos_public.gne?jsoncallback=?";
-        $.getJSON(flickrAPI, 
-                    {
-                        tags: this.#busqueda,
-                        tagmode: "any",
-                        format: "json"
-                    })
-                .done((data) => {
-                       this.#fotografias = data.items.slice(0, 5);
+        $.getJSON(flickrAPI,
+            {
+                tags: this.#busqueda,
+                tagmode: "any",
+                format: "json"
+            })
+            .done((data) => {
+                this.#fotografias = data.items.slice(0, 5);
 
-                       this.procesarJSONFotografias();
-                       this.mostrarFotografias();
+                this.procesarJSONFotografias();
+                this.mostrarFotografias();
             });
     }
 
-    procesarJSONFotografias(){
+    procesarJSONFotografias() {
 
 
         var fotografias = [];
 
         this.#fotografias.forEach(foto => {
 
-        fotografias.push({
-            src: foto.media.m.replace("_m.jpg", "_z.jpg"),
-            alt: foto.title
+            fotografias.push({
+                src: foto.media.m.replace("_m.jpg", "_z.jpg"),
+                alt: foto.title
             });
 
         });
@@ -48,30 +48,35 @@ class Carrusel{
 
     }
 
-    mostrarFotografias(){
+    mostrarFotografias() {
 
-        
-        
+        var article = $("<article>");
+
+        var h2 = $("<h2>");
+        h2.text("Instantáneas de LaVuelta");
+
+        article.append(h2);
+
         var imagen = $("<img>");
-
 
         imagen.attr("src", this.#fotografias[this.#actual].src);
         imagen.attr("alt", this.#fotografias[this.#actual].alt);
 
+        article.append(imagen);
 
-        $("main article:first").append(imagen);
+        article.insertAfter("main h2");
 
         setInterval(() => {
             this.cambiarFotografia();
-            
         }, 3000);
-       
+
     }
 
-    cambiarFotografia(){
+    cambiarFotografia() {
+
         this.#actual++;
 
-        if(this.#actual > this.#maximo){
+        if (this.#actual > this.#maximo) {
             this.#actual = 0;
         }
 
@@ -79,6 +84,6 @@ class Carrusel{
         $("article img").attr("alt", this.#fotografias[this.#actual].alt);
 
     }
-}    
-const carrusel = new Carrusel();   
+}
+const carrusel = new Carrusel();
 carrusel.getFotografias();

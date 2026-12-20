@@ -174,9 +174,11 @@ class Etapa {
         this.generarClasificaciones(clasificacionEtapa, clasificacionGeneral, clasificacionEquipos);
         this.generarMultimedia(fotografias, videos, audios);
         this.generarAltimetria();
-        this.limpiarSelector();
+        
         const cargadorKML = new CargadorKML();
         cargadorKML.leerArchivoKML();
+
+        this.limpiarSelector();
 
     }
 
@@ -198,10 +200,10 @@ class Etapa {
 
         seccion.append(h3);
 
-        lista.append($("<li></li>").text(kilometros + " km"));
-        lista.append($("<li></li>").text(desnivel + " m"));
-        lista.append($("<li></li>").text("Salida: " + salidaLongitud + "' " + salidaLatitud + "'' " + salidaAltitud + "s"));
-        lista.append($("<li></li>").text("Meta: " + metaLongitud + "' " + metaLatitud + "'' " + metaAltitud + "s"));
+        lista.append($("<li></li>").text("Distancia: "+kilometros + " km"));
+        lista.append($("<li></li>").text("Desnivel: "+desnivel + " m"));
+        lista.append($("<li></li>").text("Salida: longitud " + salidaLongitud + "°, latitud " + salidaLatitud + "°, altitud " + salidaAltitud + " m"));
+        lista.append($("<li></li>").text("Meta: longitud " + metaLongitud + "°, latitud " + metaLatitud + "°, altitud " + metaAltitud + " m"));
         lista.append($("<li></li>").text("Tiempo ganador: " + horas + " h " + minutos + " min " + segundos + " s "));
         seccion.append(lista);
 
@@ -326,12 +328,12 @@ class Etapa {
         var seccion = $("<section></section>");
         var h3 = $("<h3></h3>");
 
-        h3.text("Altimetria");
+        h3.text("Altimetría");
         seccion.append(h3);
 
         var imagen = $("<img>");
         imagen.attr("src", "xml/altimetria.svg");
-        imagen.attr("alt", "Imagen de la altimetria de la etapa");
+        imagen.attr("alt", "Imagen de la altimetría de la etapa");
         seccion.append(imagen);
         $("h2").nextAll("section").last().after(seccion);
     }
@@ -346,19 +348,17 @@ class Etapa {
 
 class CargadorKML {
 
-    #rutaKml;
+    #ruta_kml;
     #xml;
     #puntos_kml = [];
     #salida;
-    #lineString;
 
     constructor() {
-        this.#rutaKml = "xml/etapa.kml"
+        this.#ruta_kml = "xml/etapa.kml";
     }
 
     leerArchivoKML() {
-
-        fetch(this.#rutaKml)
+        fetch(this.#ruta_kml)
             .then(contenido => contenido.text())
             .then(texto => {
                 this.#xml = texto;
@@ -375,86 +375,42 @@ class CargadorKML {
             this.#xml.replace('xmlns="http://www.opengis.net/kml/2.2"', "")
         );
 
-        const placeMarks = $(xmlDoc).find("Placemark");
-        this.#lineString = $(xmlDoc).find("LineString").first();
-
-        placeMarks.each((indice, placeMark) => {
-
-            const nombre = $(placeMark).find("name").text();
-            const punto = $(placeMark).find("Point");
-
-            if (nombre == "Salida") {
-                this.#salida = punto;
-            } else if (punto.length > 0) {
-                this.#puntos_kml.push(punto);
-            }
-
+        // Todos los puntos de la ruta (LineString), como [latitud, longitud]
+        const texto = $(xmlDoc).find("LineString coordinates").first().text().trim();
+        texto.split(/\s+/).forEach(punto => {
+            const valores = punto.split(",");
+            this.#puntos_kml.push([Number(valores[1]), Number(valores[0])]);
         });
 
+        // Punto de salida: el Placemark llamado "Salida"
+        $(xmlDoc).find("Placemark").each((indice, placemark) => {
+            if ($(placemark).find("name").first().text() === "Salida") {
+                const valores = $(placemark).find("Point coordinates").text().trim().split(",");
+                this.#salida = [Number(valores[1]), Number(valores[0])];
+            }
+        });
     }
 
     insertarCapaKML() {
-
         const seccion = $("<section></section>");
-
-        const h3 = $("<h3></h3>");
-        h3.text("Mapa dinámico");
-
         const div = $("<div></div>");
-
-        seccion.append(h3);
+        seccion.append($("<h3></h3>").text("Mapa dinámico"));
         seccion.append(div);
-
         $("h2").nextAll("section").last().after(seccion);
 
-        // Crear el mapa Leaflet utilizando el div
-        const coordenadasSalida = this.#salida.find("coordinates").text().trim().split(",");
+        const mapa = L.map(div[0]).setView(this.#salida, 8);
 
-        const longitud = Number(coordenadasSalida[0]);
-        const latitud = Number(coordenadasSalida[1]);
-
-        const mapa = L.map(div[0]).setView([latitud, longitud], 8);
-
-        // Añadimos el mapa base de OpenStreetMap
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         }).addTo(mapa);
 
-        // Colocamos un marcador en la salida
-        L.marker([latitud, longitud])
-            .addTo(mapa)
-            .bindPopup("Salida de la etapa")
-            .openPopup();
+        L.marker(this.#salida).addTo(mapa).bindPopup("Salida de la etapa").openPopup();
 
-        // Obtenemos las coordenadas de los puntos
-        const coordenadas = [];
-
-        const puntos = this.#lineString.find("coordinates").text().trim().split(/\s+/);
-
-        puntos.forEach(punto => {
-
-            const valores = punto.split(",");
-
-            const longitud = Number(valores[0]);
-            const latitud = Number(valores[1]);
-
-            coordenadas.push([latitud, longitud]);
-
-        });
-
-        // Dibujamos la línea del recorrido
-        const recorrido = L.polyline(coordenadas, {
-            color: "red",
-            weight: 4
-        }).addTo(mapa);
-
-        // Ajustamos el zoom para mostrar todo el recorrido
+        const recorrido = L.polyline(this.#puntos_kml, { color: "red", weight: 4 }).addTo(mapa);
         mapa.fitBounds(recorrido.getBounds());
-
-
-
     }
-
-
 }
+
+
+
 const etapa = new Etapa();

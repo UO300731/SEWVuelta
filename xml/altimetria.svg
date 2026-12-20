@@ -1,69 +1,100 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="650" viewBox="0 0 1200 650">
-  <text x="600.0" y="35" font-family="Arial" font-size="23" fill="#222222" text-anchor="middle" font-weight="bold">Perfil de altimetría - La Vuelta 2026</text>
-  <polyline points="85.00,546.18 99.26,538.74 188.72,472.68 242.53,517.76 258.73,516.00 266.51,509.92 308.00,481.90 346.25,497.77 428.58,473.08 457.75,434.07 466.18,446.22 518.04,384.29 645.10,322.16 779.93,349.40 779.93,349.40 877.82,388.60 883.66,354.69 886.90,353.32 962.74,214.36 1049.61,330.39 1055.44,320.00 1060.63,310.20 1089.15,251.40 1144.26,182.80 1165.00,143.01 1165.00,143.01 1165.00,565.00 85.00,565.00" stroke="#cc3333" stroke-width="2" fill="#f4cccc" stroke-linejoin="round" stroke-linecap="round" />
-  <polyline points="85.00,546.18 99.26,538.74 188.72,472.68 242.53,517.76 258.73,516.00 266.51,509.92 308.00,481.90 346.25,497.77 428.58,473.08 457.75,434.07 466.18,446.22 518.04,384.29 645.10,322.16 779.93,349.40 779.93,349.40 877.82,388.60 883.66,354.69 886.90,353.32 962.74,214.36 1049.61,330.39 1055.44,320.00 1060.63,310.20 1089.15,251.40 1144.26,182.80 1165.00,143.01 1165.00,143.01" stroke="#cc2222" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
-  <line x1="85" y1="565.0" x2="1165" y2="565.0" stroke="#dddddd" stroke-width="1" />
-  <text x="73" y="570.0" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">0</text>
-  <line x1="85" y1="467.0" x2="1165" y2="467.0" stroke="#dddddd" stroke-width="1" />
-  <text x="73" y="472.0" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">500</text>
-  <line x1="85" y1="369.0" x2="1165" y2="369.0" stroke="#dddddd" stroke-width="1" />
-  <text x="73" y="374.0" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">1000</text>
-  <line x1="85" y1="271.0" x2="1165" y2="271.0" stroke="#dddddd" stroke-width="1" />
-  <text x="73" y="276.0" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">1500</text>
-  <line x1="85" y1="173.0" x2="1165" y2="173.0" stroke="#dddddd" stroke-width="1" />
-  <text x="73" y="178.0" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">2000</text>
-  <line x1="85" y1="75.0" x2="1165" y2="75.0" stroke="#dddddd" stroke-width="1" />
-  <text x="73" y="80.0" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">2500</text>
-  <line x1="85.0" y1="75" x2="85.0" y2="565" stroke="#eeeeee" stroke-width="1" />
-  <text x="85.0" y="590" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">0</text>
-  <line x1="214.65186074429772" y1="75" x2="214.65186074429772" y2="565" stroke="#eeeeee" stroke-width="1" />
-  <text x="214.65186074429772" y="590" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">20</text>
-  <line x1="344.30372148859544" y1="75" x2="344.30372148859544" y2="565" stroke="#eeeeee" stroke-width="1" />
-  <text x="344.30372148859544" y="590" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">40</text>
-  <line x1="473.95558223289316" y1="75" x2="473.95558223289316" y2="565" stroke="#eeeeee" stroke-width="1" />
-  <text x="473.95558223289316" y="590" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">60</text>
-  <line x1="603.6074429771909" y1="75" x2="603.6074429771909" y2="565" stroke="#eeeeee" stroke-width="1" />
-  <text x="603.6074429771909" y="590" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">80</text>
-  <line x1="733.2593037214887" y1="75" x2="733.2593037214887" y2="565" stroke="#eeeeee" stroke-width="1" />
-  <text x="733.2593037214887" y="590" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">100</text>
-  <line x1="862.9111644657863" y1="75" x2="862.9111644657863" y2="565" stroke="#eeeeee" stroke-width="1" />
-  <text x="862.9111644657863" y="590" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">120</text>
-  <line x1="992.563025210084" y1="75" x2="992.563025210084" y2="565" stroke="#eeeeee" stroke-width="1" />
-  <text x="992.563025210084" y="590" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">140</text>
-  <line x1="1122.2148859543818" y1="75" x2="1122.2148859543818" y2="565" stroke="#eeeeee" stroke-width="1" />
-  <text x="1122.2148859543818" y="590" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">160</text>
-  <line x1="85" y1="75" x2="85" y2="565" stroke="#222222" stroke-width="2" />
-  <line x1="85" y1="565" x2="1165" y2="565" stroke="#222222" stroke-width="2" />
-  <text x="625.0" y="625" font-family="Arial" font-size="16" fill="#222222" text-anchor="middle">Distancia (km)</text>
-  <text x="25" y="320.0" font-family="Arial" font-size="15" fill="#222222" text-anchor="middle">Altitud (m)</text>
-  <line x1="99.26170468187276" y1="100" x2="99.26170468187276" y2="538.736" stroke="#222222" stroke-width="1" />
-  <text x="96.26170468187276" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 96.26170468187276, 95)">El Cabecico</text>
-  <line x1="242.52701080432175" y1="100" x2="242.52701080432175" y2="517.7639999999999" stroke="#222222" stroke-width="1" />
-  <text x="239.52701080432175" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 239.52701080432175, 95)">Zurgena</text>
-  <line x1="258.733493397359" y1="100" x2="258.733493397359" y2="516.0" stroke="#222222" stroke-width="1" />
-  <text x="255.73349339735898" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 255.73349339735898, 95)">Los Mechones</text>
-  <line x1="266.51260504201684" y1="100" x2="266.51260504201684" y2="509.924" stroke="#222222" stroke-width="1" />
-  <text x="263.51260504201684" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 263.51260504201684, 95)">Arboleas</text>
-  <line x1="308.0012004801921" y1="100" x2="308.0012004801921" y2="481.896" stroke="#222222" stroke-width="1" />
-  <text x="305.0012004801921" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 305.0012004801921, 95)">Albox</text>
-  <line x1="346.2484993997599" y1="100" x2="346.2484993997599" y2="497.772" stroke="#222222" stroke-width="1" />
-  <text x="343.2484993997599" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 343.2484993997599, 95)">Almanzora</text>
-  <line x1="428.577430972389" y1="100" x2="428.577430972389" y2="473.076" stroke="#222222" stroke-width="1" />
-  <text x="425.577430972389" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 425.577430972389, 95)">Albanchez</text>
-  <line x1="466.17647058823525" y1="100" x2="466.17647058823525" y2="446.22400000000005" stroke="#222222" stroke-width="1" />
-  <text x="463.17647058823525" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 463.17647058823525, 95)">Cóbdar</text>
-  <line x1="518.0372148859544" y1="100" x2="518.0372148859544" y2="384.288" stroke="#222222" stroke-width="1" />
-  <text x="515.0372148859544" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 515.0372148859544, 95)">Chercos</text>
-  <line x1="883.655462184874" y1="100" x2="883.655462184874" y2="354.692" stroke="#222222" stroke-width="1" />
-  <text x="880.655462184874" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 880.655462184874, 95)">Velefique</text>
-  <line x1="1049.609843937575" y1="100" x2="1049.609843937575" y2="330.38800000000003" stroke="#222222" stroke-width="1" />
-  <text x="1046.609843937575" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 1046.609843937575, 95)">Bacares</text>
-  <line x1="779.9339735894358" y1="100" x2="779.9339735894358" y2="349.40000000000003" stroke="#222222" stroke-width="1" />
-  <text x="776.9339735894358" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 776.9339735894358, 95)">Cruce dirección Velefique, Bacares</text>
-  <text x="1162.0" y="225" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 1162.0, 225)">1ª categoría</text>
-  <line x1="85.0" y1="100" x2="85.0" y2="546.184" stroke="#222222" stroke-width="1" />
-  <text x="82.0" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 82.0, 95)">Vera</text>
-  <line x1="1165.0" y1="100" x2="1165.0" y2="143.012" stroke="#222222" stroke-width="1" />
-  <text x="1162.0" y="95" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 1162.0, 95)">Calar Alto</text>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="640" height="465.07" viewBox="0 0 1200 872">
+  <text x="600.0" y="32" font-family="Arial" font-size="23" fill="#222222" text-anchor="middle" font-weight="bold">Perfil de altimetría - Etapa 12: Vera-Calar Alto</text>
+  <polyline points="100.00,761.37 113.47,754.99 197.96,698.37 248.78,737.01 264.08,735.50 271.43,730.29 310.61,706.27 346.73,719.88 424.49,698.71 452.04,665.28 460.00,675.69 508.98,622.60 628.98,569.35 756.33,592.70 756.33,592.70 848.78,626.30 854.29,597.24 857.35,596.06 928.98,476.95 1011.02,576.40 1016.53,567.50 1021.43,559.10 1048.37,508.70 1100.41,449.90 1120.00,415.80 1120.00,415.80 1120.00,777.50 100.00,777.50" stroke="#cc3333" stroke-width="2" fill="#f4cccc" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline points="100.00,761.37 113.47,754.99 197.96,698.37 248.78,737.01 264.08,735.50 271.43,730.29 310.61,706.27 346.73,719.88 424.49,698.71 452.04,665.28 460.00,675.69 508.98,622.60 628.98,569.35 756.33,592.70 756.33,592.70 848.78,626.30 854.29,597.24 857.35,596.06 928.98,476.95 1011.02,576.40 1016.53,567.50 1021.43,559.10 1048.37,508.70 1100.41,449.90 1120.00,415.80 1120.00,415.80" stroke="#cc2222" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+  <line x1="100" y1="777.5" x2="1120" y2="777.5" stroke="#dddddd" stroke-width="1" />
+  <text x="88" y="782.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">0</text>
+  <line x1="100" y1="693.5" x2="1120" y2="693.5" stroke="#dddddd" stroke-width="1" />
+  <text x="88" y="698.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">500</text>
+  <line x1="100" y1="609.5" x2="1120" y2="609.5" stroke="#dddddd" stroke-width="1" />
+  <text x="88" y="614.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">1000</text>
+  <line x1="100" y1="525.5" x2="1120" y2="525.5" stroke="#dddddd" stroke-width="1" />
+  <text x="88" y="530.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">1500</text>
+  <line x1="100" y1="441.5" x2="1120" y2="441.5" stroke="#dddddd" stroke-width="1" />
+  <text x="88" y="446.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">2000</text>
+  <line x1="100" y1="357.5" x2="1120" y2="357.5" stroke="#dddddd" stroke-width="1" />
+  <text x="88" y="362.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="end">2500</text>
+  <line x1="100.0" y1="357.5" x2="100.0" y2="777.5" stroke="#eeeeee" stroke-width="1" />
+  <text x="100.0" y="802.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">0</text>
+  <line x1="222.44897959183675" y1="357.5" x2="222.44897959183675" y2="777.5" stroke="#eeeeee" stroke-width="1" />
+  <text x="222.44897959183675" y="802.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">20</text>
+  <line x1="344.8979591836735" y1="357.5" x2="344.8979591836735" y2="777.5" stroke="#eeeeee" stroke-width="1" />
+  <text x="344.8979591836735" y="802.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">40</text>
+  <line x1="467.34693877551024" y1="357.5" x2="467.34693877551024" y2="777.5" stroke="#eeeeee" stroke-width="1" />
+  <text x="467.34693877551024" y="802.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">60</text>
+  <line x1="589.795918367347" y1="357.5" x2="589.795918367347" y2="777.5" stroke="#eeeeee" stroke-width="1" />
+  <text x="589.795918367347" y="802.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">80</text>
+  <line x1="712.2448979591837" y1="357.5" x2="712.2448979591837" y2="777.5" stroke="#eeeeee" stroke-width="1" />
+  <text x="712.2448979591837" y="802.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">100</text>
+  <line x1="834.6938775510205" y1="357.5" x2="834.6938775510205" y2="777.5" stroke="#eeeeee" stroke-width="1" />
+  <text x="834.6938775510205" y="802.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">120</text>
+  <line x1="957.1428571428571" y1="357.5" x2="957.1428571428571" y2="777.5" stroke="#eeeeee" stroke-width="1" />
+  <text x="957.1428571428571" y="802.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">140</text>
+  <line x1="1079.591836734694" y1="357.5" x2="1079.591836734694" y2="777.5" stroke="#eeeeee" stroke-width="1" />
+  <text x="1079.591836734694" y="802.5" font-family="Arial" font-size="13" fill="#444444" text-anchor="middle">160</text>
+  <line x1="100" y1="357.5" x2="100" y2="777.5" stroke="#222222" stroke-width="2" />
+  <line x1="100" y1="777.5" x2="1120" y2="777.5" stroke="#222222" stroke-width="2" />
+  <text x="610.0" y="837.5" font-family="Arial" font-size="16" fill="#222222" text-anchor="middle">Distancia (km)</text>
+  <text x="30" y="567.5" font-family="Arial" font-size="15" fill="#222222" text-anchor="middle" transform="rotate(-90 30, 567.5)">Altitud (m)</text>
+  <line x1="100.0" y1="348.5" x2="100.0" y2="761.3720000000001" stroke="#999999" stroke-width="1" />
+  <line x1="113.46938775510205" y1="151.5" x2="113.46938775510205" y2="754.988" stroke="#999999" stroke-width="1" />
+  <line x1="197.9591836734694" y1="348.5" x2="197.9591836734694" y2="698.3720000000001" stroke="#999999" stroke-width="1" />
+  <line x1="248.77551020408163" y1="348.5" x2="248.77551020408163" y2="737.012" stroke="#999999" stroke-width="1" />
+  <line x1="264.0816326530612" y1="348.5" x2="264.0816326530612" y2="735.5" stroke="#999999" stroke-width="1" />
+  <line x1="271.42857142857144" y1="151.5" x2="271.42857142857144" y2="730.2919999999999" stroke="#999999" stroke-width="1" />
+  <line x1="310.61224489795916" y1="348.5" x2="310.61224489795916" y2="706.268" stroke="#999999" stroke-width="1" />
+  <line x1="346.73469387755097" y1="348.5" x2="346.73469387755097" y2="719.876" stroke="#999999" stroke-width="1" />
+  <line x1="424.48979591836735" y1="348.5" x2="424.48979591836735" y2="698.7080000000001" stroke="#999999" stroke-width="1" />
+  <line x1="452.0408163265306" y1="348.5" x2="452.0408163265306" y2="665.2760000000001" stroke="#999999" stroke-width="1" />
+  <line x1="459.99999999999994" y1="151.5" x2="459.99999999999994" y2="675.692" stroke="#999999" stroke-width="1" />
+  <line x1="508.9795918367347" y1="348.5" x2="508.9795918367347" y2="622.604" stroke="#999999" stroke-width="1" />
+  <line x1="628.9795918367348" y1="348.5" x2="628.9795918367348" y2="569.348" stroke="#999999" stroke-width="1" />
+  <line x1="756.3265306122449" y1="348.5" x2="756.3265306122449" y2="592.7" stroke="#999999" stroke-width="1" />
+  <line x1="854.2857142857143" y1="348.5" x2="854.2857142857143" y2="597.236" stroke="#999999" stroke-width="1" />
+  <line x1="857.3469387755102" y1="151.5" x2="857.3469387755102" y2="596.06" stroke="#999999" stroke-width="1" />
+  <line x1="928.9795918367347" y1="348.5" x2="928.9795918367347" y2="476.948" stroke="#999999" stroke-width="1" />
+  <line x1="1011.0204081632654" y1="348.5" x2="1011.0204081632654" y2="576.404" stroke="#999999" stroke-width="1" />
+  <line x1="1120.0" y1="348.5" x2="1120.0" y2="415.796" stroke="#999999" stroke-width="1" />
+  <line x1="1120.0" y1="151.5" x2="1120.0" y2="415.796" stroke="#999999" stroke-width="1" />
+  <text x="97.0" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 97.0, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Vera</text>
+  <text x="97.0" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 97.0, 345.5)">Vera</text>
+  <text x="110.46938775510205" y="148.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 110.46938775510205, 148.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">El Cabecico</text>
+  <text x="110.46938775510205" y="148.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 110.46938775510205, 148.5)">El Cabecico</text>
+  <text x="194.9591836734694" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 194.9591836734694, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">3ª categoría</text>
+  <text x="194.9591836734694" y="345.5" font-family="Arial" font-size="11" fill="#2e7d32" text-anchor="start" transform="rotate(-90 194.9591836734694, 345.5)">3ª categoría</text>
+  <text x="245.77551020408163" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 245.77551020408163, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Zurgena</text>
+  <text x="245.77551020408163" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 245.77551020408163, 345.5)">Zurgena</text>
+  <text x="261.0816326530612" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 261.0816326530612, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Los Mechones</text>
+  <text x="261.0816326530612" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 261.0816326530612, 345.5)">Los Mechones</text>
+  <text x="268.42857142857144" y="148.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 268.42857142857144, 148.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Arboleas</text>
+  <text x="268.42857142857144" y="148.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 268.42857142857144, 148.5)">Arboleas</text>
+  <text x="307.61224489795916" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 307.61224489795916, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Albox</text>
+  <text x="307.61224489795916" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 307.61224489795916, 345.5)">Albox</text>
+  <text x="343.73469387755097" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 343.73469387755097, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Almanzora</text>
+  <text x="343.73469387755097" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 343.73469387755097, 345.5)">Almanzora</text>
+  <text x="421.48979591836735" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 421.48979591836735, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Albanchez</text>
+  <text x="421.48979591836735" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 421.48979591836735, 345.5)">Albanchez</text>
+  <text x="449.0408163265306" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 449.0408163265306, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">3ª categoría</text>
+  <text x="449.0408163265306" y="345.5" font-family="Arial" font-size="11" fill="#2e7d32" text-anchor="start" transform="rotate(-90 449.0408163265306, 345.5)">3ª categoría</text>
+  <text x="456.99999999999994" y="148.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 456.99999999999994, 148.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Cóbdar</text>
+  <text x="456.99999999999994" y="148.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 456.99999999999994, 148.5)">Cóbdar</text>
+  <text x="505.9795918367347" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 505.9795918367347, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Chercos</text>
+  <text x="505.9795918367347" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 505.9795918367347, 345.5)">Chercos</text>
+  <text x="625.9795918367348" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 625.9795918367348, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2ª categoría</text>
+  <text x="625.9795918367348" y="345.5" font-family="Arial" font-size="11" fill="#2e7d32" text-anchor="start" transform="rotate(-90 625.9795918367348, 345.5)">2ª categoría</text>
+  <text x="753.3265306122449" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 753.3265306122449, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Cruce dirección Velefique, Bacares</text>
+  <text x="753.3265306122449" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 753.3265306122449, 345.5)">Cruce dirección Velefique, Bacares</text>
+  <text x="851.2857142857143" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 851.2857142857143, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Velefique</text>
+  <text x="851.2857142857143" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 851.2857142857143, 345.5)">Velefique</text>
+  <text x="854.3469387755102" y="148.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 854.3469387755102, 148.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">sprint intermedio</text>
+  <text x="854.3469387755102" y="148.5" font-family="Arial" font-size="11" fill="#1565c0" text-anchor="start" transform="rotate(-90 854.3469387755102, 148.5)">sprint intermedio</text>
+  <text x="925.9795918367347" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 925.9795918367347, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1ª categoría</text>
+  <text x="925.9795918367347" y="345.5" font-family="Arial" font-size="11" fill="#2e7d32" text-anchor="start" transform="rotate(-90 925.9795918367347, 345.5)">1ª categoría</text>
+  <text x="1008.0204081632654" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 1008.0204081632654, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Bacares</text>
+  <text x="1008.0204081632654" y="345.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 1008.0204081632654, 345.5)">Bacares</text>
+  <text x="1117.0" y="345.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 1117.0, 345.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1ª categoría</text>
+  <text x="1117.0" y="345.5" font-family="Arial" font-size="11" fill="#2e7d32" text-anchor="start" transform="rotate(-90 1117.0, 345.5)">1ª categoría</text>
+  <text x="1117.0" y="148.5" font-family="Arial" font-size="11" fill="#ffffff" text-anchor="start" transform="rotate(-90 1117.0, 148.5)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">Calar Alto</text>
+  <text x="1117.0" y="148.5" font-family="Arial" font-size="11" fill="#222222" text-anchor="start" transform="rotate(-90 1117.0, 148.5)">Calar Alto</text>
 </svg>
